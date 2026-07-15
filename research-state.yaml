@@ -8,8 +8,8 @@ research_question: >-
   Does a finite-scale coherent cross-Gaussian mode score preserve renderer
   information discarded by scalar or diagonal summaries, and does it improve
   targeted next-best-view selection on the official gsplat CUDA renderer?
-status: formal_e3_execution
-decision: run_controlled_e3_v1
+status: e3_v1_failure_diagnosis
+decision: preserve_e3_v1_fail_and_diagnose_without_moving_gates
 protocol:
   config: configs/e3_panel.json
   frozen: true
@@ -23,8 +23,10 @@ completed:
   - unit_and_compile_checks
   - e0_e2_reproduction
   - reference_smoke
-pending:
   - formal_e3_gsplat_v1
+pending:
+  - finite_difference_determinism_and_epsilon_diagnosis
+  - finite_amplitude_bias_diagnosis
   - result_audit_and_documentation
 environment_snapshot:
   gpu: NVIDIA RTX A6000

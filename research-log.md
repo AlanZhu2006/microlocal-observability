@@ -32,3 +32,23 @@ smoke, then run the frozen E3 v1 on gsplat and interpret every gate.
   a smoke-only backend.
 
 Next: run the unchanged E3 v1 config on the official gsplat CUDA backend.
+
+## 2026-07-15 — frozen E3 v1 formal run
+
+- Ran `configs/e3_panel.json` unchanged on official `gsplat==1.5.3` CUDA from
+  clean revision `9123101`.
+- The renderer was nonblank (`alpha mean 0.423318`) and candidate coverage was
+  comparable (`CV 0.078753`), so the scene/camera path is visually and
+  numerically valid.
+- Four gates failed: finite-difference energy difference `1.081725`, directional
+  ratio `1.277064x`, zero matched diagonal/full pairs, and mode-aware RMSE
+  improvement `-0.5943%` versus the required `+10%`.
+- All mode-aware selectors collapsed to `az_p30`; diagonal and total-Fisher
+  selectors collapsed to `az_p50`. This is not mode-targeted behavior.
+- Recovery RMSE is bias-dominated: estimates are roughly `0.0012-0.0018` for a
+  true amplitude of `0.006`, while random-noise standard deviation is only about
+  `3e-6`.
+
+Decision: preserve E3 v1 as Fail. Diagnose renderer determinism, epsilon scale,
+and finite-amplitude nonlinearity using separately preregistered diagnostic
+artifacts; do not edit or overwrite the v1 result/config.

@@ -46,3 +46,20 @@ drift from the committed baseline snapshots does not cross a threshold or alter
 any discrete choice relevant to their conclusions. The reference E3 smoke also
 completes end to end, so the remaining uncertainty is specific to official
 gsplat rendering and its measured gates rather than orchestration failure.
+
+## E3 v1 result
+
+The controlled gsplat experiment fails the central hypothesis as preregistered.
+Rendering and coverage sanity checks pass, but the twelve base mode energies vary
+by only `1.277x`, no equal-diagonal/full-gap pair exists, and the mode-aware view
+is `0.594%` worse than the best scalar selector rather than at least `10%`
+better. The selector also collapses to one view for every mode, so the current
+panel/probe/camera construction does not expose useful directional targeting.
+
+This negative result cannot yet be interpreted purely as absence of cross-mode
+information because the finite-difference stability check fails badly
+(`1.0817` relative difference between epsilon and epsilon/2). In addition, the
+finite-amplitude decoder is dominated by nonlinear bias rather than image noise.
+The next bounded question is therefore whether v1 failed because its numerical
+measurement regime is invalid, or whether a stable measurement still shows no
+directional/matched-pair/NBV effect.

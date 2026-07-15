@@ -9,9 +9,10 @@
 | E0 | Pass | 否 | 否 | 线性 limited-angle 反例成立 |
 | E1 | Pass | 否 | 否 | 非线性 alpha renderer 中仍成立 |
 | E2 | Pass | 否 | 否 | coordinate deformation coherent modes 中仍成立 |
-| E3 | Pending | 是 | 否 | 等待真实 `gsplat` CUDA 结果 |
+| E3 v1 | Fail | 是 | 否 | 受控 synthetic 3DGS 未通过四项 gate；保留负结果并进入数值诊断 |
 
-当前决策：**Go for controlled E3 only**。尚不能声称真实 3DGS 或自然场景上的有效性。
+当前决策：**E3 v1 Fail；只做诊断，不进入 E4 或扩大主张。** 尚不能声称真实
+3DGS 或自然场景上的有效性。
 
 ## 2. E0 结果
 
@@ -53,11 +54,9 @@
 
 解释：最佳相机角不等于 mode angle；必须经过 renderer 才能知道 mode 如何变成图像证据。这排除了一个纯角度对齐小技巧。
 
-## 5. E3 结果槽位
+## 5. E3 v1 正式结果
 
-状态：**Pending remote GPU run**。
-
-正式文件应由代码生成：
+状态：**Fail**。正式文件由冻结 config 和官方 gsplat backend 自动生成：
 
 ```text
 experiments/results/e3_gsplat/result.json
@@ -65,24 +64,29 @@ experiments/results/e3_gsplat/base_preview.png
 experiments/results/e3_gsplat/candidate_*.png
 ```
 
-GPU 端不得手填数值。回传后按以下顺序更新本节：
+运行事实：
 
-```text
-Git revision:
-GPU / CUDA / torch / gsplat:
-Runtime:
-Base alpha mean:
-Finite-difference stability:
-Base directional energy max/min:
-Candidate coverage CV:
-Matched diagonal pair count:
-Best matched pair full-energy ratio:
-Mode-aware mean RMSE:
-Best scalar method and mean RMSE:
-Relative RMSE improvement:
-Gates:
-Final E3 decision:
-```
+- Git revision：`91231019a3415615fb5b2d1b61503eed07b5bb65`；
+- GPU：NVIDIA RTX A6000；
+- PyTorch / built CUDA / gsplat：`2.7.1+cu126` / `12.6` / `1.5.3`；
+- base alpha mean：`0.4233177`，renderer 非空 gate 通过；
+- finite-difference energy relative difference：`1.081725`，高于 `0.10`，失败；
+- base directional energy max/min：`1.277064x`，低于 `2x`，失败；
+- candidate coverage CV：`0.078753`，低于 `0.15`，通过；
+- matched diagonal/full pair count：`0`，失败；
+- mode-aware mean RMSE：`0.00451713`；
+- 最佳 scalar：`total_fisher`，mean RMSE `0.00449044`；
+- mode-aware relative improvement：`-0.5943%`，要求至少 `+10%`，失败。
+
+六项 gates 中两项通过、四项失败，最终 E3 v1 decision 为 **Fail**。所有 12 个
+mode 的 mode-aware selector 都选 `az_p30`，而 diagonal Fisher 和 total Fisher 都
+选 `az_p50`；当前候选排序没有表现出 mode-specific target selection。
+
+有限振幅 recovery 还出现强系统偏差：真实振幅为 `0.006`，各方法的平均估计约
+`0.0012-0.0018`，RMSE 几乎完全由约 `-0.0042` 到 `-0.0048` 的 bias 主导，而
+Monte Carlo 标准差仅约 `3e-6`。因此 v1 不仅没有应用增益，其 outcome 还处于强
+非线性或不稳定导数区间；后续只能用独立 diagnostic config 解释原因，不能覆盖
+本结果或移动 v1 gates。
 
 ## 6. 决策规则
 
