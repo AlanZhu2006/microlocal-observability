@@ -1,0 +1,381 @@
+{
+  "experiment": "microlocal_observability_e0",
+  "forward_model": "limited-angle Fourier-slice surrogate A = M F",
+  "interpretation": {
+    "diagonal_fisher": "diag(A* A), one scalar per spatial parameter",
+    "phase_observability": "Rayleigh quotient <phi_(x,xi), A* A phi_(x,xi)>",
+    "scope": "linearized weighted-ray model; not yet a nonlinear NeRF/3DGS validation"
+  },
+  "configuration": {
+    "grid_size": 192,
+    "carrier_cycles": 20.0,
+    "window_sigma": 0.16,
+    "view_half_width_deg": 7.5,
+    "base_view_normals_deg": [
+      0.0
+    ],
+    "probe_angles_deg": [
+      0.0,
+      5.0,
+      10.0,
+      15.0,
+      20.0,
+      25.0,
+      30.0,
+      35.0,
+      40.0,
+      45.0,
+      50.0,
+      55.0,
+      60.0,
+      65.0,
+      70.0,
+      75.0,
+      80.0,
+      85.0,
+      90.0,
+      95.0,
+      100.0,
+      105.0,
+      110.0,
+      115.0,
+      120.0,
+      125.0,
+      130.0,
+      135.0,
+      140.0,
+      145.0,
+      150.0,
+      155.0,
+      160.0,
+      165.0,
+      170.0,
+      175.0
+    ],
+    "target_angle_deg": 90.0
+  },
+  "diagonal_fisher": {
+    "value": 0.06597222222222222,
+    "relative_spread": 0.0
+  },
+  "directional_test": {
+    "best_angle_deg": 0.0,
+    "best_observability": 0.999845360142686,
+    "worst_angle_deg": 90.0,
+    "worst_observability": 1.002460586930804e-09,
+    "gap": 0.9998453591402254,
+    "spearman_score_vs_recovery": 0.9987124682983625,
+    "max_parseval_identity_error": 2.220446049250313e-16,
+    "observability_by_angle": [
+      0.999845360142686,
+      0.8814536386063563,
+      0.06433547042730843,
+      2.4722342897122187e-05,
+      1.647539896930349e-06,
+      1.0910545686275188e-06,
+      2.8821185832232163e-07,
+      7.439072797948456e-07,
+      2.0262664173330538e-07,
+      1.6058703533786306e-08,
+      1.3650200856343717e-07,
+      1.661241772284692e-07,
+      1.1274192311863581e-07,
+      9.360479505025466e-09,
+      3.992063984844291e-08,
+      3.115441845242785e-08,
+      4.284448135258229e-08,
+      7.504045746813332e-09,
+      1.002460586930804e-09,
+      7.504045746815678e-09,
+      4.2844481352580185e-08,
+      3.115441845242701e-08,
+      3.992063984852384e-08,
+      9.360479505023856e-09,
+      1.1274192311859515e-07,
+      1.6612417722841505e-07,
+      1.365020085634396e-07,
+      1.60587035337896e-08,
+      2.0262664173332883e-07,
+      7.439072797948489e-07,
+      2.8821185832232026e-07,
+      1.0910545686275652e-06,
+      1.6475398969303318e-06,
+      2.4722342897121147e-05,
+      0.06433547042730865,
+      0.8814536386063562
+    ],
+    "relative_mse_by_angle": [
+      0.00015463985731416484,
+      0.1185463613936438,
+      0.9356645295726914,
+      0.9999752776571027,
+      0.9999983524601029,
+      0.9999989089454314,
+      0.9999997117881416,
+      0.9999992560927202,
+      0.9999997973733584,
+      0.9999999839412966,
+      0.9999998634979916,
+      0.9999998338758227,
+      0.9999998872580769,
+      0.9999999906395205,
+      0.9999999600793601,
+      0.9999999688455816,
+      0.9999999571555187,
+      0.9999999924959545,
+      0.9999999989975394,
+      0.9999999924959545,
+      0.9999999571555188,
+      0.9999999688455816,
+      0.9999999600793602,
+      0.9999999906395205,
+      0.9999998872580769,
+      0.9999998338758227,
+      0.9999998634979916,
+      0.9999999839412966,
+      0.9999997973733582,
+      0.9999992560927201,
+      0.9999997117881416,
+      0.9999989089454313,
+      0.9999983524601028,
+      0.9999752776571029,
+      0.9356645295726915,
+      0.11854636139364398
+    ]
+  },
+  "next_view_test": {
+    "base_target_relative_mse": 0.9999999989975394,
+    "targeted_view": {
+      "view_normal_deg": 90.0,
+      "target_observability": 0.9998453611451464,
+      "target_relative_mse": 0.00015463885485357792,
+      "target_error_reduction": 0.9998453601426859,
+      "diagonal_fisher_gain": 0.06594509548611112
+    },
+    "median_candidate_error_reduction": 4.5516705626802434e-08,
+    "targeted_to_median_reduction_ratio": 21966558.13231634,
+    "diagonal_fisher_gain_coefficient_of_variation": 0.19161859655022825,
+    "diagonal_fisher_selected_view": {
+      "view_normal_deg": 45.0,
+      "target_observability": 1.5260717316787155e-08,
+      "target_relative_mse": 0.9999999847392826,
+      "target_error_reduction": 1.42582567974614e-08,
+      "diagonal_fisher_gain": 0.11640082465277778
+    },
+    "fisher_selected_to_targeted_reduction_ratio": 1.4260462033275458e-08,
+    "candidates": [
+      {
+        "view_normal_deg": 20.0,
+        "target_observability": 1.7976466414004275e-09,
+        "target_relative_mse": 0.9999999982023534,
+        "target_error_reduction": 7.951860281352197e-10,
+        "diagonal_fisher_gain": 0.07486979166666667
+      },
+      {
+        "view_normal_deg": 25.0,
+        "target_observability": 2.6163840933409972e-09,
+        "target_relative_mse": 0.9999999973836158,
+        "target_error_reduction": 1.6139236613810226e-09,
+        "diagonal_fisher_gain": 0.08048502604166667
+      },
+      {
+        "view_normal_deg": 30.0,
+        "target_observability": 3.756114513912087e-09,
+        "target_relative_mse": 0.9999999962438856,
+        "target_error_reduction": 2.753653860487759e-09,
+        "diagonal_fisher_gain": 0.08827039930555557
+      },
+      {
+        "view_normal_deg": 35.0,
+        "target_observability": 6.021358823794819e-09,
+        "target_relative_mse": 0.9999999939786413,
+        "target_error_reduction": 5.0188981859378146e-09,
+        "diagonal_fisher_gain": 0.09879557291666667
+      },
+      {
+        "view_normal_deg": 40.0,
+        "target_observability": 9.727834850010567e-09,
+        "target_relative_mse": 0.9999999902721651,
+        "target_error_reduction": 8.725374311957523e-09,
+        "diagonal_fisher_gain": 0.11173502604166667
+      },
+      {
+        "view_normal_deg": 45.0,
+        "target_observability": 1.5260717316787155e-08,
+        "target_relative_mse": 0.9999999847392826,
+        "target_error_reduction": 1.42582567974614e-08,
+        "diagonal_fisher_gain": 0.11640082465277778
+      },
+      {
+        "view_normal_deg": 50.0,
+        "target_observability": 2.5620216302292288e-08,
+        "target_relative_mse": 0.9999999743797837,
+        "target_error_reduction": 2.461775572282221e-08,
+        "diagonal_fisher_gain": 0.11173502604166667
+      },
+      {
+        "view_normal_deg": 55.0,
+        "target_observability": 4.651916639753847e-08,
+        "target_relative_mse": 0.9999999534808337,
+        "target_error_reduction": 4.5516705737824736e-08,
+        "diagonal_fisher_gain": 0.09879557291666667
+      },
+      {
+        "view_normal_deg": 60.0,
+        "target_observability": 8.774886328242379e-08,
+        "target_relative_mse": 0.9999999122511367,
+        "target_error_reduction": 8.674640272765544e-08,
+        "diagonal_fisher_gain": 0.08827039930555557
+      },
+      {
+        "view_normal_deg": 65.0,
+        "target_observability": 1.91238827372744e-07,
+        "target_relative_mse": 0.9999998087611727,
+        "target_error_reduction": 1.9023636677051314e-07,
+        "diagonal_fisher_gain": 0.08048502604166667
+      },
+      {
+        "view_normal_deg": 70.0,
+        "target_observability": 4.3502309673946987e-07,
+        "target_relative_mse": 0.9999995649769033,
+        "target_error_reduction": 4.3402063609754293e-07,
+        "diagonal_fisher_gain": 0.07486979166666667
+      },
+      {
+        "view_normal_deg": 75.0,
+        "target_observability": 7.721638726072464e-05,
+        "target_relative_mse": 0.9999227836127393,
+        "target_error_reduction": 7.721538480010004e-05,
+        "diagonal_fisher_gain": 0.07055664062499999
+      },
+      {
+        "view_normal_deg": 80.0,
+        "target_observability": 0.21739540852807263,
+        "target_relative_mse": 0.7826045914719275,
+        "target_error_reduction": 0.21739540752561193,
+        "diagonal_fisher_gain": 0.06776258680555557
+      },
+      {
+        "view_normal_deg": 85.0,
+        "target_observability": 0.7826038818690054,
+        "target_relative_mse": 0.21739611813099452,
+        "target_error_reduction": 0.782603880866545,
+        "diagonal_fisher_gain": 0.06635199652777778
+      },
+      {
+        "view_normal_deg": 90.0,
+        "target_observability": 0.9998453611451464,
+        "target_relative_mse": 0.00015463885485357792,
+        "target_error_reduction": 0.9998453601426859,
+        "diagonal_fisher_gain": 0.06594509548611112
+      },
+      {
+        "view_normal_deg": 95.0,
+        "target_observability": 0.7826038818690044,
+        "target_relative_mse": 0.2173961181309955,
+        "target_error_reduction": 0.782603880866544,
+        "diagonal_fisher_gain": 0.06635199652777778
+      },
+      {
+        "view_normal_deg": 100.0,
+        "target_observability": 0.21739540852807163,
+        "target_relative_mse": 0.7826045914719284,
+        "target_error_reduction": 0.21739540752561104,
+        "diagonal_fisher_gain": 0.06776258680555557
+      },
+      {
+        "view_normal_deg": 105.0,
+        "target_observability": 7.721638726072632e-05,
+        "target_relative_mse": 0.9999227836127393,
+        "target_error_reduction": 7.721538480010004e-05,
+        "diagonal_fisher_gain": 0.07055664062499999
+      },
+      {
+        "view_normal_deg": 110.0,
+        "target_observability": 4.3502309673946394e-07,
+        "target_relative_mse": 0.9999995649769033,
+        "target_error_reduction": 4.3402063609754293e-07,
+        "diagonal_fisher_gain": 0.07486979166666667
+      },
+      {
+        "view_normal_deg": 115.0,
+        "target_observability": 1.912388273727474e-07,
+        "target_relative_mse": 0.9999998087611727,
+        "target_error_reduction": 1.9023636677051314e-07,
+        "diagonal_fisher_gain": 0.08048502604166667
+      },
+      {
+        "view_normal_deg": 120.0,
+        "target_observability": 8.774886328240995e-08,
+        "target_relative_mse": 0.9999999122511368,
+        "target_error_reduction": 8.674640261663313e-08,
+        "diagonal_fisher_gain": 0.08827039930555557
+      },
+      {
+        "view_normal_deg": 125.0,
+        "target_observability": 4.651916639754205e-08,
+        "target_relative_mse": 0.9999999534808338,
+        "target_error_reduction": 4.5516705626802434e-08,
+        "diagonal_fisher_gain": 0.09879557291666667
+      },
+      {
+        "view_normal_deg": 130.0,
+        "target_observability": 2.5620216302291117e-08,
+        "target_relative_mse": 0.9999999743797836,
+        "target_error_reduction": 2.4617755833844512e-08,
+        "diagonal_fisher_gain": 0.11170789930555557
+      },
+      {
+        "view_normal_deg": 135.0,
+        "target_observability": 1.5260717316785666e-08,
+        "target_relative_mse": 0.9999999847392826,
+        "target_error_reduction": 1.42582567974614e-08,
+        "diagonal_fisher_gain": 0.11637369791666667
+      },
+      {
+        "view_normal_deg": 140.0,
+        "target_observability": 9.727834850010125e-09,
+        "target_relative_mse": 0.999999990272165,
+        "target_error_reduction": 8.725374422979826e-09,
+        "diagonal_fisher_gain": 0.11170789930555557
+      },
+      {
+        "view_normal_deg": 145.0,
+        "target_observability": 6.0213588237946395e-09,
+        "target_relative_mse": 0.9999999939786413,
+        "target_error_reduction": 5.0188981859378146e-09,
+        "diagonal_fisher_gain": 0.09879557291666667
+      },
+      {
+        "view_normal_deg": 150.0,
+        "target_observability": 3.756114513911191e-09,
+        "target_relative_mse": 0.9999999962438856,
+        "target_error_reduction": 2.753653860487759e-09,
+        "diagonal_fisher_gain": 0.08827039930555557
+      },
+      {
+        "view_normal_deg": 155.0,
+        "target_observability": 2.616384093340321e-09,
+        "target_relative_mse": 0.999999997383616,
+        "target_error_reduction": 1.6139234393364177e-09,
+        "diagonal_fisher_gain": 0.08048502604166667
+      },
+      {
+        "view_normal_deg": 160.0,
+        "target_observability": 1.7976466413999195e-09,
+        "target_relative_mse": 0.9999999982023534,
+        "target_error_reduction": 7.951860281352197e-10,
+        "diagonal_fisher_gain": 0.07486979166666667
+      }
+    ]
+  },
+  "gates": {
+    "diagonal_fisher_is_spatially_constant": true,
+    "directional_observability_gap_gt_0_8": true,
+    "observability_predicts_recovery": true,
+    "targeted_view_beats_median_by_5x": true,
+    "scalar_fisher_selection_misses_target_mode": true
+  },
+  "e0_pass": true,
+  "research_decision": "Proceed only to a renderer-Jacobian E1; E0 validates the mathematical distinction, not the full radiance-field application."
+}

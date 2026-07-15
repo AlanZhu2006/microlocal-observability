@@ -1,0 +1,199 @@
+{
+  "experiment": "microlocal_observability_e2_deformation_modes",
+  "relation_to_prior": "Uses the coordinate-deformation parameterization of Bayes' Rays, but tests coherent cross-grid modes that its diagonal marginal covariance discards.",
+  "derivative_check": {
+    "epsilon": 1e-05,
+    "relative_error": 7.177971489426037e-08
+  },
+  "directional_test": {
+    "best_angle_deg": 0.0,
+    "worst_angle_deg": 110.0,
+    "best_recoverable_fraction": 0.2968690354397101,
+    "worst_recoverable_fraction": 0.00036590026872093353,
+    "recovery_gap": 0.2965031351709892,
+    "diagonal_score_cv": 0.004982673974544834,
+    "full_fisher_normalized_by_angle": [
+      1.0,
+      0.8334390095521943,
+      0.5039770803560942,
+      0.06504443780490235,
+      0.0039925355063354945,
+      0.0015006783260934358,
+      0.0009382329900277781,
+      0.000843742921609968,
+      0.00021984614147077186,
+      0.000222991437898412,
+      0.000238599123147551,
+      0.0003206037720738424,
+      0.0007972022208435716,
+      0.0023974715994344816,
+      0.004089442304095914,
+      0.009252036632575452,
+      0.11389354236347597,
+      0.6350951707581033
+    ],
+    "diagonal_fisher_normalized_by_angle": [
+      0.9908886362818677,
+      0.9730694327303411,
+      0.987355977117636,
+      0.9878098010197539,
+      0.9892716705854651,
+      0.985826757546535,
+      0.9845716153547994,
+      0.9822847591727777,
+      0.9863351066474149,
+      0.9887649804288796,
+      0.9878306234787234,
+      0.9861768658977925,
+      0.9878628392525632,
+      0.9904631280370177,
+      0.9881165818287413,
+      0.9883711808901359,
+      0.9892626105397812,
+      1.0
+    ],
+    "recoverable_fraction_by_angle": [
+      0.2968690354397101,
+      0.26244944379824736,
+      0.13811791244623983,
+      0.02009556537960101,
+      0.00801786513261199,
+      0.01147772202847367,
+      0.0022380912012336706,
+      0.004734478996686985,
+      0.00474834149166588,
+      0.00159045514596529,
+      0.00048182337053474686,
+      0.00036590026872093353,
+      0.0005770381749012837,
+      0.0013331898509240398,
+      0.0019520329766599996,
+      0.0028635234145201562,
+      0.03467296663542053,
+      0.1837784856720284
+    ]
+  },
+  "next_view_test": {
+    "base_target_recoverable_fraction": 0.00159045514596529,
+    "angle_aligned_view": {
+      "view_normal_deg": 90.0,
+      "target_recoverable_fraction": 0.0415509167728229,
+      "target_recovery_gain": 0.03996046162685761,
+      "scalar_fisher_gain": 0.7970781757051166
+    },
+    "mode_aware_selected_view": {
+      "view_normal_deg": 100.0,
+      "target_recoverable_fraction": 0.11873547259721162,
+      "target_recovery_gain": 0.11714501745124634,
+      "scalar_fisher_gain": 0.7349677402489244
+    },
+    "median_candidate_recovery_gain": 0.004062949926626551,
+    "mode_aware_to_median_gain_ratio": 28.832503369912637,
+    "scalar_fisher_selected_view": {
+      "view_normal_deg": 140.0,
+      "target_recoverable_fraction": 0.0027733578519879877,
+      "target_recovery_gain": 0.0011829027060226978,
+      "scalar_fisher_gain": 0.8395172786803796
+    },
+    "candidates": [
+      {
+        "view_normal_deg": 20.0,
+        "target_recoverable_fraction": 0.005653405072591841,
+        "target_recovery_gain": 0.004062949926626551,
+        "scalar_fisher_gain": 0.7517000366120783
+      },
+      {
+        "view_normal_deg": 30.0,
+        "target_recoverable_fraction": 0.004663741005158404,
+        "target_recovery_gain": 0.003073285859193114,
+        "scalar_fisher_gain": 0.7227372683610314
+      },
+      {
+        "view_normal_deg": 40.0,
+        "target_recoverable_fraction": 0.0022990363724794886,
+        "target_recovery_gain": 0.0007085812265141987,
+        "scalar_fisher_gain": 0.6896083167457097
+      },
+      {
+        "view_normal_deg": 50.0,
+        "target_recoverable_fraction": 0.002647078350425808,
+        "target_recovery_gain": 0.001056623204460518,
+        "scalar_fisher_gain": 0.6626036785911127
+      },
+      {
+        "view_normal_deg": 60.0,
+        "target_recoverable_fraction": 0.006314994211301418,
+        "target_recovery_gain": 0.004724539065336129,
+        "scalar_fisher_gain": 0.6497951502843331
+      },
+      {
+        "view_normal_deg": 70.0,
+        "target_recoverable_fraction": 0.06471990519081645,
+        "target_recovery_gain": 0.06312945004485117,
+        "scalar_fisher_gain": 0.6598290201468068
+      },
+      {
+        "view_normal_deg": 80.0,
+        "target_recoverable_fraction": 0.052227212356808814,
+        "target_recovery_gain": 0.05063675721084352,
+        "scalar_fisher_gain": 0.683304675328722
+      },
+      {
+        "view_normal_deg": 90.0,
+        "target_recoverable_fraction": 0.0415509167728229,
+        "target_recovery_gain": 0.03996046162685761,
+        "scalar_fisher_gain": 0.7970781757051166
+      },
+      {
+        "view_normal_deg": 100.0,
+        "target_recoverable_fraction": 0.11873547259721162,
+        "target_recovery_gain": 0.11714501745124634,
+        "scalar_fisher_gain": 0.7349677402489244
+      },
+      {
+        "view_normal_deg": 110.0,
+        "target_recoverable_fraction": 0.09376004793143332,
+        "target_recovery_gain": 0.09216959278546803,
+        "scalar_fisher_gain": 0.7622807543920567
+      },
+      {
+        "view_normal_deg": 120.0,
+        "target_recoverable_fraction": 0.009304027413605193,
+        "target_recovery_gain": 0.007713572267639903,
+        "scalar_fisher_gain": 0.800316594035191
+      },
+      {
+        "view_normal_deg": 130.0,
+        "target_recoverable_fraction": 0.0025676349926870242,
+        "target_recovery_gain": 0.0009771798467217343,
+        "scalar_fisher_gain": 0.8316595238238109
+      },
+      {
+        "view_normal_deg": 140.0,
+        "target_recoverable_fraction": 0.0027733578519879877,
+        "target_recovery_gain": 0.0011829027060226978,
+        "scalar_fisher_gain": 0.8395172786803796
+      },
+      {
+        "view_normal_deg": 150.0,
+        "target_recoverable_fraction": 0.0027836221757424574,
+        "target_recovery_gain": 0.0011931670297771675,
+        "scalar_fisher_gain": 0.8226371411793187
+      },
+      {
+        "view_normal_deg": 160.0,
+        "target_recoverable_fraction": 0.0028313123676288587,
+        "target_recovery_gain": 0.0012408572216635687,
+        "scalar_fisher_gain": 0.7942934804009948
+      }
+    ]
+  },
+  "gates": {
+    "analytic_deformation_jacobian_matches_fd": true,
+    "coherent_deformation_recovery_gap_gt_0_2": true,
+    "diagonal_deformation_fisher_nearly_orientation_blind": true,
+    "mode_aware_view_beats_median_by_3x": true
+  },
+  "e2_pass": true,
+  "scope": "Two-dimensional smooth-field renderer. This is a controlled falsification test, not yet evidence on a trained NeRF or 3DGS scene."
+}
