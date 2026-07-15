@@ -25,8 +25,9 @@ completed:
   - reference_smoke
   - formal_e3_gsplat_v1
   - finite_difference_determinism_and_epsilon_diagnosis
-pending:
   - image_space_discontinuity_localization
+pending:
+  - uniform_albedo_depth_order_control
   - finite_amplitude_bias_diagnosis
   - result_audit_and_documentation
 environment_snapshot:

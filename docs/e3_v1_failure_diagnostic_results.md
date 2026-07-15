@@ -60,3 +60,31 @@ The next diagnostic may locate where the non-convergent energy lives in image
 space and identify the finite-amplitude linearity range. It must not be used to
 rename any diagnostic epsilon as an E3 v1 pass.
 
+## D3 — renderer component and depth-order decomposition
+
+Identical-input forward renders are bitwise equal for RGB and alpha in all three
+base cameras. The instability is therefore deterministic. Aggregating all 12
+modes and three cameras gives:
+
+| Epsilon | RGB FD energy | Weighted-alpha FD energy | Alpha fraction | Median pair-order flips | Corr(flips, log RGB energy) |
+|---:|---:|---:|---:|---:|---:|
+| `2.5e-4` | `4.786e7` | `648.1` | `0.00135%` | 526 | `0.911` |
+| `5e-4` | `1.407e7` | `585.2` | `0.00416%` | 686 | `0.968` |
+| `1e-3` | `4.747e6` | `544.1` | `0.0115%` | 1,028 | `0.972` |
+| `2e-3` | `2.005e6` | `535.3` | `0.0267%` | 1,680 | `0.929` |
+| `4e-3` | `9.262e5` | `524.5` | `0.0566%` | 2,958 | `0.898` |
+| `8e-3` | `4.157e5` | `515.5` | `0.124%` | 5,440 | `0.795` |
+
+Alpha compositing is nearly stable while RGB energy diverges by more than two
+orders of magnitude. At each fixed epsilon, modes/views with more depth-order
+flips have much larger RGB energy. The center camera is especially affected:
+at `1e-3` it contributes `2.346e6` RGB energy and 71,440 aggregate pair flips,
+versus about `1.2e6` RGB energy and 11,988 flips for each side camera.
+
+The evidence supports this mechanism: the panel is nearly coplanar, adjacent
+splats overlap and have different colors, and normal corrugation changes their
+hard depth order. Alpha is order-commutative, but RGB over-compositing is not;
+small order swaps create finite color jumps that are divided by epsilon. The
+pair-flip counter includes non-overlapping pairs, so its correlation is
+diagnostic rather than an exact causal attribution. A uniform-albedo control is
+needed to isolate color-order jumps more directly.

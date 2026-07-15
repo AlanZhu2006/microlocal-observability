@@ -79,3 +79,12 @@ directional variation, and a negative NBV advantage. The controlled construction
 currently lacks both a valid infinitesimal measurement and the desired practical
 effect. Further work is diagnostic only unless a separately preregistered E3 v2
 changes the renderer/scene/probe contract.
+
+Component decomposition localizes the divergence to RGB rather than alpha.
+Repeated renders are bitwise deterministic, weighted-alpha derivative energy is
+nearly constant across a 32x epsilon range, and RGB energy diverges as epsilon
+shrinks. Depth-order flips strongly track the RGB energy across modes and views.
+The most likely mechanism is hard sorting of nearly coplanar, overlapping,
+differently colored Gaussians: opacity accumulation is almost invariant to order,
+whereas RGB over-compositing jumps when two contributors swap. This means v1
+violates its own theoretical fixed-visibility/local-smoothness qualification.

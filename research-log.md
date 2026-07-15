@@ -69,3 +69,19 @@ artifacts; do not edit or overwrite the v1 result/config.
 Decision: renderer replay is deterministic, but the v1 finite difference is not
 converged. Keep scientific and numerical failures separate and localize the
 non-smooth image contribution before concluding the diagnosis.
+
+## 2026-07-15 — D3 component/depth-order localization
+
+- Re-rendering identical scenes is bitwise deterministic in every base camera.
+- Across epsilon `2.5e-4` to `8e-3`, aggregate weighted-alpha derivative energy
+  stays near `516-648`, while RGB energy grows from `4.16e5` to `4.79e7` as the
+  step shrinks.
+- At fixed epsilon, depth pair-order flips correlate `0.79-0.97` with log RGB
+  energy across camera/mode rows. The center camera has the most flips and the
+  largest energy contribution.
+
+Interpretation: near-coplanar, overlapping, differently colored splats undergo
+hard depth-order swaps. These create finite RGB compositing jumps divided by a
+shrinking epsilon; alpha remains almost smooth because opacity accumulation is
+order-commutative. Run a uniform-albedo control before treating this as fully
+isolated.

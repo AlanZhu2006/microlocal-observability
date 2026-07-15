@@ -1,0 +1,1986 @@
+{
+  "experiment": "e3_renderer_component_depth_order_diagnostic",
+  "status": "exploratory_only",
+  "environment": {
+    "python": "3.10.12",
+    "torch": "2.7.1+cu126",
+    "torch_cuda": "12.6",
+    "cuda_device": "NVIDIA RTX A6000",
+    "gsplat": "1.5.3"
+  },
+  "epsilons": [
+    0.00025,
+    0.0005,
+    0.001,
+    0.002,
+    0.004,
+    0.008
+  ],
+  "determinism": {
+    "base_left": {
+      "rgb_equal": true,
+      "alpha_equal": true,
+      "rgb_max_abs_difference": 0.0,
+      "alpha_max_abs_difference": 0.0
+    },
+    "base_center": {
+      "rgb_equal": true,
+      "alpha_equal": true,
+      "rgb_max_abs_difference": 0.0,
+      "alpha_max_abs_difference": 0.0
+    },
+    "base_right": {
+      "rgb_equal": true,
+      "alpha_equal": true,
+      "rgb_max_abs_difference": 0.0,
+      "alpha_max_abs_difference": 0.0
+    }
+  },
+  "rows": [
+    {
+      "camera": "base_left",
+      "mode": "normal_o0_c3_s0.22",
+      "epsilon": 0.00025,
+      "rgb_energy": 1309011.5821118178,
+      "weighted_alpha_energy": 30.269619590743343,
+      "observation_energy": 1309041.8517314086,
+      "depth_pair_flips": 476
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o0_c3_s0.22",
+      "epsilon": 0.0005,
+      "rgb_energy": 329433.68699917186,
+      "weighted_alpha_energy": 25.245017325932146,
+      "observation_energy": 329458.93201649777,
+      "depth_pair_flips": 602
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o0_c3_s0.22",
+      "epsilon": 0.001,
+      "rgb_energy": 90961.39669067126,
+      "weighted_alpha_energy": 23.555947439151304,
+      "observation_energy": 90984.95263811041,
+      "depth_pair_flips": 842
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o0_c3_s0.22",
+      "epsilon": 0.002,
+      "rgb_energy": 32008.598516614868,
+      "weighted_alpha_energy": 23.487371264019078,
+      "observation_energy": 32032.085887878886,
+      "depth_pair_flips": 1466
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o0_c3_s0.22",
+      "epsilon": 0.004,
+      "rgb_energy": 14720.207674555772,
+      "weighted_alpha_energy": 23.359937998692242,
+      "observation_energy": 14743.567612554463,
+      "depth_pair_flips": 2598
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o0_c3_s0.22",
+      "epsilon": 0.008,
+      "rgb_energy": 7843.540377934525,
+      "weighted_alpha_energy": 23.235995836424003,
+      "observation_energy": 7866.776373770949,
+      "depth_pair_flips": 5310
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o30_c3_s0.22",
+      "epsilon": 0.00025,
+      "rgb_energy": 1058930.1279488564,
+      "weighted_alpha_energy": 18.438448832480326,
+      "observation_energy": 1058948.5663976888,
+      "depth_pair_flips": 505
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o30_c3_s0.22",
+      "epsilon": 0.0005,
+      "rgb_energy": 304027.19549733837,
+      "weighted_alpha_energy": 17.73791835347079,
+      "observation_energy": 304044.93341569183,
+      "depth_pair_flips": 642
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o30_c3_s0.22",
+      "epsilon": 0.001,
+      "rgb_energy": 96773.36021967081,
+      "weighted_alpha_energy": 17.241990533416097,
+      "observation_energy": 96790.60221020422,
+      "depth_pair_flips": 992
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o30_c3_s0.22",
+      "epsilon": 0.002,
+      "rgb_energy": 36270.88921806396,
+      "weighted_alpha_energy": 17.84024331487086,
+      "observation_energy": 36288.72946137883,
+      "depth_pair_flips": 1584
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o30_c3_s0.22",
+      "epsilon": 0.004,
+      "rgb_energy": 18081.508148249348,
+      "weighted_alpha_energy": 17.30893464929973,
+      "observation_energy": 18098.817082898648,
+      "depth_pair_flips": 2774
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o30_c3_s0.22",
+      "epsilon": 0.008,
+      "rgb_energy": 10184.87539792142,
+      "weighted_alpha_energy": 17.100124385536503,
+      "observation_energy": 10201.975522306957,
+      "depth_pair_flips": 5306
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o60_c3_s0.22",
+      "epsilon": 0.00025,
+      "rgb_energy": 1016583.3908927289,
+      "weighted_alpha_energy": 20.713274961559488,
+      "observation_energy": 1016604.1041676905,
+      "depth_pair_flips": 526
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o60_c3_s0.22",
+      "epsilon": 0.0005,
+      "rgb_energy": 293937.3250163598,
+      "weighted_alpha_energy": 15.84356807501656,
+      "observation_energy": 293953.16858443484,
+      "depth_pair_flips": 681
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o60_c3_s0.22",
+      "epsilon": 0.001,
+      "rgb_energy": 98925.36558492533,
+      "weighted_alpha_energy": 13.986172032756718,
+      "observation_energy": 98939.35175695809,
+      "depth_pair_flips": 1027
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o60_c3_s0.22",
+      "epsilon": 0.002,
+      "rgb_energy": 43853.5638745867,
+      "weighted_alpha_energy": 13.795915890936676,
+      "observation_energy": 43867.35979047764,
+      "depth_pair_flips": 1687
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o60_c3_s0.22",
+      "epsilon": 0.004,
+      "rgb_energy": 19082.324382051826,
+      "weighted_alpha_energy": 13.68520750977752,
+      "observation_energy": 19096.009589561603,
+      "depth_pair_flips": 2927
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o60_c3_s0.22",
+      "epsilon": 0.008,
+      "rgb_energy": 10360.002251373602,
+      "weighted_alpha_energy": 13.398707348782603,
+      "observation_energy": 10373.400958722385,
+      "depth_pair_flips": 5409
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o90_c3_s0.22",
+      "epsilon": 0.00025,
+      "rgb_energy": 1149852.3473895777,
+      "weighted_alpha_energy": 24.54464189559435,
+      "observation_energy": 1149876.8920314733,
+      "depth_pair_flips": 500
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o90_c3_s0.22",
+      "epsilon": 0.0005,
+      "rgb_energy": 341373.94402857334,
+      "weighted_alpha_energy": 17.67897165213916,
+      "observation_energy": 341391.62300022546,
+      "depth_pair_flips": 652
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o90_c3_s0.22",
+      "epsilon": 0.001,
+      "rgb_energy": 118091.19802717768,
+      "weighted_alpha_energy": 15.757191816513838,
+      "observation_energy": 118106.9552189942,
+      "depth_pair_flips": 1006
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o90_c3_s0.22",
+      "epsilon": 0.002,
+      "rgb_energy": 47509.44503537781,
+      "weighted_alpha_energy": 15.985112239408625,
+      "observation_energy": 47525.43014761722,
+      "depth_pair_flips": 1666
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o90_c3_s0.22",
+      "epsilon": 0.004,
+      "rgb_energy": 20801.193053925206,
+      "weighted_alpha_energy": 15.604969508643087,
+      "observation_energy": 20816.79802343385,
+      "depth_pair_flips": 2910
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o90_c3_s0.22",
+      "epsilon": 0.008,
+      "rgb_energy": 9520.648505050245,
+      "weighted_alpha_energy": 15.450097169844987,
+      "observation_energy": 9536.09860222009,
+      "depth_pair_flips": 5308
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o120_c3_s0.22",
+      "epsilon": 0.00025,
+      "rgb_energy": 1012646.3297233084,
+      "weighted_alpha_energy": 22.074470789480387,
+      "observation_energy": 1012668.404194098,
+      "depth_pair_flips": 526
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o120_c3_s0.22",
+      "epsilon": 0.0005,
+      "rgb_energy": 298230.22257086314,
+      "weighted_alpha_energy": 15.550745116843515,
+      "observation_energy": 298245.77331598,
+      "depth_pair_flips": 681
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o120_c3_s0.22",
+      "epsilon": 0.001,
+      "rgb_energy": 99283.365705722,
+      "weighted_alpha_energy": 13.765260718454815,
+      "observation_energy": 99297.13096644045,
+      "depth_pair_flips": 1027
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o120_c3_s0.22",
+      "epsilon": 0.002,
+      "rgb_energy": 44128.86561814726,
+      "weighted_alpha_energy": 13.721245404918966,
+      "observation_energy": 44142.586863552184,
+      "depth_pair_flips": 1687
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o120_c3_s0.22",
+      "epsilon": 0.004,
+      "rgb_energy": 18537.523276082822,
+      "weighted_alpha_energy": 13.277572448269275,
+      "observation_energy": 18550.800848531093,
+      "depth_pair_flips": 2927
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o120_c3_s0.22",
+      "epsilon": 0.008,
+      "rgb_energy": 9066.338477545498,
+      "weighted_alpha_energy": 13.13811520665702,
+      "observation_energy": 9079.476592752155,
+      "depth_pair_flips": 5409
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o150_c3_s0.22",
+      "epsilon": 0.00025,
+      "rgb_energy": 1055263.3126418404,
+      "weighted_alpha_energy": 17.203274013270608,
+      "observation_energy": 1055280.5159158537,
+      "depth_pair_flips": 505
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o150_c3_s0.22",
+      "epsilon": 0.0005,
+      "rgb_energy": 302646.7033709461,
+      "weighted_alpha_energy": 17.02270049127525,
+      "observation_energy": 302663.7260714374,
+      "depth_pair_flips": 642
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o150_c3_s0.22",
+      "epsilon": 0.001,
+      "rgb_energy": 98228.86577834294,
+      "weighted_alpha_energy": 16.76977557387405,
+      "observation_energy": 98245.63555391681,
+      "depth_pair_flips": 992
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o150_c3_s0.22",
+      "epsilon": 0.002,
+      "rgb_energy": 34954.280836635386,
+      "weighted_alpha_energy": 17.500703656385564,
+      "observation_energy": 34971.78154029177,
+      "depth_pair_flips": 1584
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o150_c3_s0.22",
+      "epsilon": 0.004,
+      "rgb_energy": 16664.448802688952,
+      "weighted_alpha_energy": 16.983957371294892,
+      "observation_energy": 16681.43276006025,
+      "depth_pair_flips": 2774
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o150_c3_s0.22",
+      "epsilon": 0.008,
+      "rgb_energy": 7959.02433935937,
+      "weighted_alpha_energy": 16.831062850084106,
+      "observation_energy": 7975.855402209454,
+      "depth_pair_flips": 5306
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o0_c5_s0.22",
+      "epsilon": 0.00025,
+      "rgb_energy": 1240427.061985976,
+      "weighted_alpha_energy": 31.242497699327412,
+      "observation_energy": 1240458.3044836754,
+      "depth_pair_flips": 480
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o0_c5_s0.22",
+      "epsilon": 0.0005,
+      "rgb_energy": 328431.062083956,
+      "weighted_alpha_energy": 24.535841960544982,
+      "observation_energy": 328455.59792591655,
+      "depth_pair_flips": 640
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o0_c5_s0.22",
+      "epsilon": 0.001,
+      "rgb_energy": 92067.4086916954,
+      "weighted_alpha_energy": 22.988595871698802,
+      "observation_energy": 92090.3972875671,
+      "depth_pair_flips": 984
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o0_c5_s0.22",
+      "epsilon": 0.002,
+      "rgb_energy": 32220.062349720683,
+      "weighted_alpha_energy": 22.740310216111045,
+      "observation_energy": 32242.802659936795,
+      "depth_pair_flips": 1612
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o0_c5_s0.22",
+      "epsilon": 0.004,
+      "rgb_energy": 14440.6807210253,
+      "weighted_alpha_energy": 22.66262891366453,
+      "observation_energy": 14463.343349938963,
+      "depth_pair_flips": 2816
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o0_c5_s0.22",
+      "epsilon": 0.008,
+      "rgb_energy": 6323.020312181838,
+      "weighted_alpha_energy": 22.59066131447601,
+      "observation_energy": 6345.610973496314,
+      "depth_pair_flips": 5304
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o30_c5_s0.22",
+      "epsilon": 0.00025,
+      "rgb_energy": 1061391.3204013114,
+      "weighted_alpha_energy": 25.998652705957202,
+      "observation_energy": 1061417.3190540173,
+      "depth_pair_flips": 526
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o30_c5_s0.22",
+      "epsilon": 0.0005,
+      "rgb_energy": 307199.15560181154,
+      "weighted_alpha_energy": 19.2203596748427,
+      "observation_energy": 307218.37596148637,
+      "depth_pair_flips": 686
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o30_c5_s0.22",
+      "epsilon": 0.001,
+      "rgb_energy": 93695.05052932196,
+      "weighted_alpha_energy": 17.470378797755455,
+      "observation_energy": 93712.52090811971,
+      "depth_pair_flips": 1006
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o30_c5_s0.22",
+      "epsilon": 0.002,
+      "rgb_energy": 40492.904563983015,
+      "weighted_alpha_energy": 17.53884154553168,
+      "observation_energy": 40510.443405528546,
+      "depth_pair_flips": 1656
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o30_c5_s0.22",
+      "epsilon": 0.004,
+      "rgb_energy": 18371.84148792887,
+      "weighted_alpha_energy": 17.00198477340321,
+      "observation_energy": 18388.843472702272,
+      "depth_pair_flips": 2890
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o30_c5_s0.22",
+      "epsilon": 0.008,
+      "rgb_energy": 9018.634977620008,
+      "weighted_alpha_energy": 16.81493358159628,
+      "observation_energy": 9035.449911201604,
+      "depth_pair_flips": 5425
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o60_c5_s0.22",
+      "epsilon": 0.00025,
+      "rgb_energy": 858652.1876483609,
+      "weighted_alpha_energy": 13.41193462712054,
+      "observation_energy": 858665.599582988,
+      "depth_pair_flips": 544
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o60_c5_s0.22",
+      "epsilon": 0.0005,
+      "rgb_energy": 281636.9806430771,
+      "weighted_alpha_energy": 13.418858664180778,
+      "observation_energy": 281650.3995017413,
+      "depth_pair_flips": 703
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o60_c5_s0.22",
+      "epsilon": 0.001,
+      "rgb_energy": 95413.43646000412,
+      "weighted_alpha_energy": 12.466995687118423,
+      "observation_energy": 95425.90345569124,
+      "depth_pair_flips": 1028
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o60_c5_s0.22",
+      "epsilon": 0.002,
+      "rgb_energy": 40420.60796820534,
+      "weighted_alpha_energy": 12.41515387969951,
+      "observation_energy": 40433.02312208504,
+      "depth_pair_flips": 1671
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o60_c5_s0.22",
+      "epsilon": 0.004,
+      "rgb_energy": 19493.99107309604,
+      "weighted_alpha_energy": 11.999674999866478,
+      "observation_energy": 19505.99074809591,
+      "depth_pair_flips": 2958
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o60_c5_s0.22",
+      "epsilon": 0.008,
+      "rgb_energy": 9191.53719764479,
+      "weighted_alpha_energy": 11.776078802388257,
+      "observation_energy": 9203.313276447177,
+      "depth_pair_flips": 5440
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o90_c5_s0.22",
+      "epsilon": 0.00025,
+      "rgb_energy": 865496.6329764916,
+      "weighted_alpha_energy": 19.800207543959644,
+      "observation_energy": 865516.4331840356,
+      "depth_pair_flips": 504
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o90_c5_s0.22",
+      "epsilon": 0.0005,
+      "rgb_energy": 262251.6631880478,
+      "weighted_alpha_energy": 14.508305639800135,
+      "observation_energy": 262266.1714936876,
+      "depth_pair_flips": 662
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o90_c5_s0.22",
+      "epsilon": 0.001,
+      "rgb_energy": 109161.0111538602,
+      "weighted_alpha_energy": 12.905281460179642,
+      "observation_energy": 109173.91643532038,
+      "depth_pair_flips": 1050
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o90_c5_s0.22",
+      "epsilon": 0.002,
+      "rgb_energy": 43536.768359231355,
+      "weighted_alpha_energy": 12.822653952328825,
+      "observation_energy": 43549.591013183686,
+      "depth_pair_flips": 1680
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o90_c5_s0.22",
+      "epsilon": 0.004,
+      "rgb_energy": 19207.97946044863,
+      "weighted_alpha_energy": 12.440903667761587,
+      "observation_energy": 19220.42036411639,
+      "depth_pair_flips": 3012
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o90_c5_s0.22",
+      "epsilon": 0.008,
+      "rgb_energy": 8552.599994199423,
+      "weighted_alpha_energy": 12.346662343766488,
+      "observation_energy": 8564.94665654319,
+      "depth_pair_flips": 5492
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o120_c5_s0.22",
+      "epsilon": 0.00025,
+      "rgb_energy": 859173.5486654454,
+      "weighted_alpha_energy": 12.044969551296532,
+      "observation_energy": 859185.5936349967,
+      "depth_pair_flips": 544
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o120_c5_s0.22",
+      "epsilon": 0.0005,
+      "rgb_energy": 286917.6269657094,
+      "weighted_alpha_energy": 12.875303123067086,
+      "observation_energy": 286930.50226883247,
+      "depth_pair_flips": 703
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o120_c5_s0.22",
+      "epsilon": 0.001,
+      "rgb_energy": 96873.06846962069,
+      "weighted_alpha_energy": 12.351958789180706,
+      "observation_energy": 96885.42042840987,
+      "depth_pair_flips": 1028
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o120_c5_s0.22",
+      "epsilon": 0.002,
+      "rgb_energy": 40156.12594893422,
+      "weighted_alpha_energy": 11.932148836920295,
+      "observation_energy": 40168.058097771136,
+      "depth_pair_flips": 1671
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o120_c5_s0.22",
+      "epsilon": 0.004,
+      "rgb_energy": 17624.82447960954,
+      "weighted_alpha_energy": 11.533764206420193,
+      "observation_energy": 17636.358243815957,
+      "depth_pair_flips": 2958
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o120_c5_s0.22",
+      "epsilon": 0.008,
+      "rgb_energy": 7797.3487888412255,
+      "weighted_alpha_energy": 11.340302191662065,
+      "observation_energy": 7808.6890910328875,
+      "depth_pair_flips": 5440
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o150_c5_s0.22",
+      "epsilon": 0.00025,
+      "rgb_energy": 992688.8128972506,
+      "weighted_alpha_energy": 24.51362705966876,
+      "observation_energy": 992713.3265243103,
+      "depth_pair_flips": 526
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o150_c5_s0.22",
+      "epsilon": 0.0005,
+      "rgb_energy": 299789.92649376084,
+      "weighted_alpha_energy": 18.378721945724692,
+      "observation_energy": 299808.3052157066,
+      "depth_pair_flips": 686
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o150_c5_s0.22",
+      "epsilon": 0.001,
+      "rgb_energy": 91869.56089338941,
+      "weighted_alpha_energy": 17.308200074938313,
+      "observation_energy": 91886.86909346435,
+      "depth_pair_flips": 1006
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o150_c5_s0.22",
+      "epsilon": 0.002,
+      "rgb_energy": 37653.2257184757,
+      "weighted_alpha_energy": 16.697845422814932,
+      "observation_energy": 37669.92356389852,
+      "depth_pair_flips": 1656
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o150_c5_s0.22",
+      "epsilon": 0.004,
+      "rgb_energy": 16017.024304548078,
+      "weighted_alpha_energy": 16.389004865969273,
+      "observation_energy": 16033.413309414047,
+      "depth_pair_flips": 2890
+    },
+    {
+      "camera": "base_left",
+      "mode": "normal_o150_c5_s0.22",
+      "epsilon": 0.008,
+      "rgb_energy": 7093.808595803308,
+      "weighted_alpha_energy": 16.273904773146835,
+      "observation_energy": 7110.082500576455,
+      "depth_pair_flips": 5425
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o0_c3_s0.22",
+      "epsilon": 0.00025,
+      "rgb_energy": 2242877.2176611847,
+      "weighted_alpha_energy": 14.15229361309459,
+      "observation_energy": 2242891.369954798,
+      "depth_pair_flips": 3824
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o0_c3_s0.22",
+      "epsilon": 0.0005,
+      "rgb_energy": 627572.1273569155,
+      "weighted_alpha_energy": 19.1953186638338,
+      "observation_energy": 627591.3226755793,
+      "depth_pair_flips": 4304
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o0_c3_s0.22",
+      "epsilon": 0.001,
+      "rgb_energy": 201560.92232027213,
+      "weighted_alpha_energy": 16.654233741598162,
+      "observation_energy": 201577.57655401374,
+      "depth_pair_flips": 5736
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o0_c3_s0.22",
+      "epsilon": 0.002,
+      "rgb_energy": 82374.31106273223,
+      "weighted_alpha_energy": 15.851917667168005,
+      "observation_energy": 82390.1629803994,
+      "depth_pair_flips": 9632
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o0_c3_s0.22",
+      "epsilon": 0.004,
+      "rgb_energy": 38032.47480031991,
+      "weighted_alpha_energy": 15.56603636258071,
+      "observation_energy": 38048.04083668249,
+      "depth_pair_flips": 16408
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o0_c3_s0.22",
+      "epsilon": 0.008,
+      "rgb_energy": 16366.608763646465,
+      "weighted_alpha_energy": 15.047941054706545,
+      "observation_energy": 16381.656704701172,
+      "depth_pair_flips": 25760
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o30_c3_s0.22",
+      "epsilon": 0.00025,
+      "rgb_energy": 1868674.2489354648,
+      "weighted_alpha_energy": 10.433183551614594,
+      "observation_energy": 1868684.6821190163,
+      "depth_pair_flips": 3852
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o30_c3_s0.22",
+      "epsilon": 0.0005,
+      "rgb_energy": 561796.2534857542,
+      "weighted_alpha_energy": 11.937482770030643,
+      "observation_energy": 561808.1909685243,
+      "depth_pair_flips": 4432
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o30_c3_s0.22",
+      "epsilon": 0.001,
+      "rgb_energy": 192562.68137630553,
+      "weighted_alpha_energy": 12.05789401520105,
+      "observation_energy": 192574.73927032072,
+      "depth_pair_flips": 5776
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o30_c3_s0.22",
+      "epsilon": 0.002,
+      "rgb_energy": 95186.11492199817,
+      "weighted_alpha_energy": 11.82005436640538,
+      "observation_energy": 95197.93497636457,
+      "depth_pair_flips": 9324
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o30_c3_s0.22",
+      "epsilon": 0.004,
+      "rgb_energy": 48364.76059199616,
+      "weighted_alpha_energy": 11.553806155332435,
+      "observation_energy": 48376.31439815149,
+      "depth_pair_flips": 16776
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o30_c3_s0.22",
+      "epsilon": 0.008,
+      "rgb_energy": 20223.77434468,
+      "weighted_alpha_energy": 11.065103678357078,
+      "observation_energy": 20234.839448358358,
+      "depth_pair_flips": 26872
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o60_c3_s0.22",
+      "epsilon": 0.00025,
+      "rgb_energy": 1901070.37474408,
+      "weighted_alpha_energy": 10.433184471735936,
+      "observation_energy": 1901080.8079285517,
+      "depth_pair_flips": 3852
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o60_c3_s0.22",
+      "epsilon": 0.0005,
+      "rgb_energy": 550861.4171729151,
+      "weighted_alpha_energy": 11.937402118017651,
+      "observation_energy": 550873.3545750331,
+      "depth_pair_flips": 4432
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o60_c3_s0.22",
+      "epsilon": 0.001,
+      "rgb_energy": 194521.7386364641,
+      "weighted_alpha_energy": 12.057899222342487,
+      "observation_energy": 194533.79653568644,
+      "depth_pair_flips": 5776
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o60_c3_s0.22",
+      "epsilon": 0.002,
+      "rgb_energy": 98879.12026378253,
+      "weighted_alpha_energy": 11.820043865478635,
+      "observation_energy": 98890.94030764801,
+      "depth_pair_flips": 9324
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o60_c3_s0.22",
+      "epsilon": 0.004,
+      "rgb_energy": 48674.90498493466,
+      "weighted_alpha_energy": 11.553801904743322,
+      "observation_energy": 48686.45878683941,
+      "depth_pair_flips": 16776
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o60_c3_s0.22",
+      "epsilon": 0.008,
+      "rgb_energy": 20999.598565199733,
+      "weighted_alpha_energy": 11.065096403763846,
+      "observation_energy": 21010.663661603496,
+      "depth_pair_flips": 26872
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o90_c3_s0.22",
+      "epsilon": 0.00025,
+      "rgb_energy": 2231056.288012945,
+      "weighted_alpha_energy": 14.151922447806285,
+      "observation_energy": 2231070.4399353927,
+      "depth_pair_flips": 3824
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o90_c3_s0.22",
+      "epsilon": 0.0005,
+      "rgb_energy": 634222.3078369813,
+      "weighted_alpha_energy": 19.195513036554186,
+      "observation_energy": 634241.5033500178,
+      "depth_pair_flips": 4304
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o90_c3_s0.22",
+      "epsilon": 0.001,
+      "rgb_energy": 219279.0087212561,
+      "weighted_alpha_energy": 16.654283382244834,
+      "observation_energy": 219295.66300463834,
+      "depth_pair_flips": 5736
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o90_c3_s0.22",
+      "epsilon": 0.002,
+      "rgb_energy": 94219.69014726259,
+      "weighted_alpha_energy": 15.851940350646213,
+      "observation_energy": 94235.54208761324,
+      "depth_pair_flips": 9632
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o90_c3_s0.22",
+      "epsilon": 0.004,
+      "rgb_energy": 44220.2523112292,
+      "weighted_alpha_energy": 15.566016109581298,
+      "observation_energy": 44235.81832733878,
+      "depth_pair_flips": 16408
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o90_c3_s0.22",
+      "epsilon": 0.008,
+      "rgb_energy": 18888.64786466937,
+      "weighted_alpha_energy": 15.047938485315852,
+      "observation_energy": 18903.695803154686,
+      "depth_pair_flips": 25760
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o120_c3_s0.22",
+      "epsilon": 0.00025,
+      "rgb_energy": 1867784.470560911,
+      "weighted_alpha_energy": 10.28404804435908,
+      "observation_energy": 1867794.7546089555,
+      "depth_pair_flips": 3852
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o120_c3_s0.22",
+      "epsilon": 0.0005,
+      "rgb_energy": 538625.9184299472,
+      "weighted_alpha_energy": 11.710155776508362,
+      "observation_energy": 538637.6285857237,
+      "depth_pair_flips": 4432
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o120_c3_s0.22",
+      "epsilon": 0.001,
+      "rgb_energy": 177146.09675891677,
+      "weighted_alpha_energy": 11.73754625041753,
+      "observation_energy": 177157.8343051672,
+      "depth_pair_flips": 5776
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o120_c3_s0.22",
+      "epsilon": 0.002,
+      "rgb_energy": 73657.37146690773,
+      "weighted_alpha_energy": 11.562270585146038,
+      "observation_energy": 73668.93373749287,
+      "depth_pair_flips": 9324
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o120_c3_s0.22",
+      "epsilon": 0.004,
+      "rgb_energy": 34243.039175562095,
+      "weighted_alpha_energy": 11.700447068540207,
+      "observation_energy": 34254.73962263064,
+      "depth_pair_flips": 16776
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o120_c3_s0.22",
+      "epsilon": 0.008,
+      "rgb_energy": 15203.023266897333,
+      "weighted_alpha_energy": 11.060446258472235,
+      "observation_energy": 15214.083713155806,
+      "depth_pair_flips": 26872
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o150_c3_s0.22",
+      "epsilon": 0.00025,
+      "rgb_energy": 1844551.6589673664,
+      "weighted_alpha_energy": 10.284006310627497,
+      "observation_energy": 1844561.942973677,
+      "depth_pair_flips": 3852
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o150_c3_s0.22",
+      "epsilon": 0.0005,
+      "rgb_energy": 547320.6744656451,
+      "weighted_alpha_energy": 11.710171293686905,
+      "observation_energy": 547332.3846369388,
+      "depth_pair_flips": 4432
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o150_c3_s0.22",
+      "epsilon": 0.001,
+      "rgb_energy": 180213.26661874627,
+      "weighted_alpha_energy": 11.737544601903227,
+      "observation_energy": 180225.00416334817,
+      "depth_pair_flips": 5776
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o150_c3_s0.22",
+      "epsilon": 0.002,
+      "rgb_energy": 69655.24976789307,
+      "weighted_alpha_energy": 11.562281537300862,
+      "observation_energy": 69666.81204943037,
+      "depth_pair_flips": 9324
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o150_c3_s0.22",
+      "epsilon": 0.004,
+      "rgb_energy": 33978.21978118889,
+      "weighted_alpha_energy": 11.700451905165568,
+      "observation_energy": 33989.92023309405,
+      "depth_pair_flips": 16776
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o150_c3_s0.22",
+      "epsilon": 0.008,
+      "rgb_energy": 14496.479572150607,
+      "weighted_alpha_energy": 11.060450541645007,
+      "observation_energy": 14507.540022692252,
+      "depth_pair_flips": 26872
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o0_c5_s0.22",
+      "epsilon": 0.00025,
+      "rgb_energy": 2007333.5215199676,
+      "weighted_alpha_energy": 11.70410445317171,
+      "observation_energy": 2007345.2256244207,
+      "depth_pair_flips": 3600
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o0_c5_s0.22",
+      "epsilon": 0.0005,
+      "rgb_energy": 571732.1988276371,
+      "weighted_alpha_energy": 16.512898590239264,
+      "observation_energy": 571748.7117262273,
+      "depth_pair_flips": 4472
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o0_c5_s0.22",
+      "epsilon": 0.001,
+      "rgb_energy": 197293.28203224152,
+      "weighted_alpha_energy": 13.668865025229504,
+      "observation_energy": 197306.95089726674,
+      "depth_pair_flips": 6224
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o0_c5_s0.22",
+      "epsilon": 0.002,
+      "rgb_energy": 75928.7640947985,
+      "weighted_alpha_energy": 12.67055192417402,
+      "observation_energy": 75941.43464672269,
+      "depth_pair_flips": 9800
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o0_c5_s0.22",
+      "epsilon": 0.004,
+      "rgb_energy": 31953.493913152724,
+      "weighted_alpha_energy": 12.578363021013567,
+      "observation_energy": 31966.072276173738,
+      "depth_pair_flips": 17440
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o0_c5_s0.22",
+      "epsilon": 0.008,
+      "rgb_energy": 12011.499973425747,
+      "weighted_alpha_energy": 12.280989708130193,
+      "observation_energy": 12023.780963133877,
+      "depth_pair_flips": 28032
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o30_c5_s0.22",
+      "epsilon": 0.00025,
+      "rgb_energy": 1714787.3111925544,
+      "weighted_alpha_energy": 8.692110482277979,
+      "observation_energy": 1714796.0033030368,
+      "depth_pair_flips": 3724
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o30_c5_s0.22",
+      "epsilon": 0.0005,
+      "rgb_energy": 541016.9362188596,
+      "weighted_alpha_energy": 11.501691207999617,
+      "observation_energy": 541028.4379100676,
+      "depth_pair_flips": 4472
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o30_c5_s0.22",
+      "epsilon": 0.001,
+      "rgb_energy": 207559.1324216611,
+      "weighted_alpha_energy": 10.99718800648544,
+      "observation_energy": 207570.1296096676,
+      "depth_pair_flips": 6104
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o30_c5_s0.22",
+      "epsilon": 0.002,
+      "rgb_energy": 91602.07094185831,
+      "weighted_alpha_energy": 9.670901680100462,
+      "observation_energy": 91611.74184353842,
+      "depth_pair_flips": 9644
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o30_c5_s0.22",
+      "epsilon": 0.004,
+      "rgb_energy": 41311.82180297888,
+      "weighted_alpha_energy": 9.398162597325683,
+      "observation_energy": 41321.2199655762,
+      "depth_pair_flips": 16468
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o30_c5_s0.22",
+      "epsilon": 0.008,
+      "rgb_energy": 15551.4764850724,
+      "weighted_alpha_energy": 9.11209046493094,
+      "observation_energy": 15560.588575537331,
+      "depth_pair_flips": 27312
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o60_c5_s0.22",
+      "epsilon": 0.00025,
+      "rgb_energy": 1693126.4774303453,
+      "weighted_alpha_energy": 8.692207864708934,
+      "observation_energy": 1693135.16963821,
+      "depth_pair_flips": 3724
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o60_c5_s0.22",
+      "epsilon": 0.0005,
+      "rgb_energy": 545610.6065887075,
+      "weighted_alpha_energy": 11.501738342765346,
+      "observation_energy": 545622.1083270503,
+      "depth_pair_flips": 4472
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o60_c5_s0.22",
+      "epsilon": 0.001,
+      "rgb_energy": 217224.54250311712,
+      "weighted_alpha_energy": 10.99715410360392,
+      "observation_energy": 217235.5396572207,
+      "depth_pair_flips": 6104
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o60_c5_s0.22",
+      "epsilon": 0.002,
+      "rgb_energy": 95102.13609798891,
+      "weighted_alpha_energy": 9.670892820647888,
+      "observation_energy": 95111.80699080956,
+      "depth_pair_flips": 9644
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o60_c5_s0.22",
+      "epsilon": 0.004,
+      "rgb_energy": 43360.924124366415,
+      "weighted_alpha_energy": 9.398176451811562,
+      "observation_energy": 43370.322300818225,
+      "depth_pair_flips": 16468
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o60_c5_s0.22",
+      "epsilon": 0.008,
+      "rgb_energy": 16592.237871755406,
+      "weighted_alpha_energy": 9.112088974233485,
+      "observation_energy": 16601.34996072964,
+      "depth_pair_flips": 27312
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o90_c5_s0.22",
+      "epsilon": 0.00025,
+      "rgb_energy": 1933979.067771725,
+      "weighted_alpha_energy": 11.704158001328597,
+      "observation_energy": 1933990.7719297262,
+      "depth_pair_flips": 3600
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o90_c5_s0.22",
+      "epsilon": 0.0005,
+      "rgb_energy": 559998.3902227647,
+      "weighted_alpha_energy": 16.51299987210232,
+      "observation_energy": 560014.9032226368,
+      "depth_pair_flips": 4472
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o90_c5_s0.22",
+      "epsilon": 0.001,
+      "rgb_energy": 214306.20348883202,
+      "weighted_alpha_energy": 13.668797356368257,
+      "observation_energy": 214319.8722861884,
+      "depth_pair_flips": 6224
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o90_c5_s0.22",
+      "epsilon": 0.002,
+      "rgb_energy": 85598.5936744635,
+      "weighted_alpha_energy": 12.6705596393885,
+      "observation_energy": 85611.26423410288,
+      "depth_pair_flips": 9800
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o90_c5_s0.22",
+      "epsilon": 0.004,
+      "rgb_energy": 38922.75419211205,
+      "weighted_alpha_energy": 12.57834490820522,
+      "observation_energy": 38935.33253702026,
+      "depth_pair_flips": 17440
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o90_c5_s0.22",
+      "epsilon": 0.008,
+      "rgb_energy": 15780.876069912605,
+      "weighted_alpha_energy": 12.280998168450129,
+      "observation_energy": 15793.157068081055,
+      "depth_pair_flips": 28032
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o120_c5_s0.22",
+      "epsilon": 0.00025,
+      "rgb_energy": 1629915.4722127677,
+      "weighted_alpha_energy": 8.533445720870876,
+      "observation_energy": 1629924.0056584885,
+      "depth_pair_flips": 3724
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o120_c5_s0.22",
+      "epsilon": 0.0005,
+      "rgb_energy": 506391.4320236314,
+      "weighted_alpha_energy": 9.71288892138488,
+      "observation_energy": 506401.1449125528,
+      "depth_pair_flips": 4472
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o120_c5_s0.22",
+      "epsilon": 0.001,
+      "rgb_energy": 169966.0860112638,
+      "weighted_alpha_energy": 10.370595082007393,
+      "observation_energy": 169976.4566063458,
+      "depth_pair_flips": 6104
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o120_c5_s0.22",
+      "epsilon": 0.002,
+      "rgb_energy": 73919.251219512,
+      "weighted_alpha_energy": 9.590485241703643,
+      "observation_energy": 73928.84170475371,
+      "depth_pair_flips": 9644
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o120_c5_s0.22",
+      "epsilon": 0.004,
+      "rgb_energy": 30635.01509250312,
+      "weighted_alpha_energy": 9.196819946540982,
+      "observation_energy": 30644.21191244966,
+      "depth_pair_flips": 16468
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o120_c5_s0.22",
+      "epsilon": 0.008,
+      "rgb_energy": 12937.943568108662,
+      "weighted_alpha_energy": 8.902236631014976,
+      "observation_energy": 12946.845804739676,
+      "depth_pair_flips": 27312
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o150_c5_s0.22",
+      "epsilon": 0.00025,
+      "rgb_energy": 1639354.7210065168,
+      "weighted_alpha_energy": 8.53349484338682,
+      "observation_energy": 1639363.2545013602,
+      "depth_pair_flips": 3724
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o150_c5_s0.22",
+      "epsilon": 0.0005,
+      "rgb_energy": 523641.8074720607,
+      "weighted_alpha_energy": 9.712855010287988,
+      "observation_energy": 523651.520327071,
+      "depth_pair_flips": 4472
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o150_c5_s0.22",
+      "epsilon": 0.001,
+      "rgb_energy": 174006.60890175676,
+      "weighted_alpha_energy": 10.370578310756905,
+      "observation_energy": 174016.9794800675,
+      "depth_pair_flips": 6104
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o150_c5_s0.22",
+      "epsilon": 0.002,
+      "rgb_energy": 72435.90100908303,
+      "weighted_alpha_energy": 9.590491137029154,
+      "observation_energy": 72445.49150022006,
+      "depth_pair_flips": 9644
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o150_c5_s0.22",
+      "epsilon": 0.004,
+      "rgb_energy": 29178.467989800673,
+      "weighted_alpha_energy": 9.196806518710567,
+      "observation_energy": 29187.664796319383,
+      "depth_pair_flips": 16468
+    },
+    {
+      "camera": "base_center",
+      "mode": "normal_o150_c5_s0.22",
+      "epsilon": 0.008,
+      "rgb_energy": 11326.17329940051,
+      "weighted_alpha_energy": 8.902238539740523,
+      "observation_energy": 11335.07553794025,
+      "depth_pair_flips": 27312
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o0_c3_s0.22",
+      "epsilon": 0.00025,
+      "rgb_energy": 1352371.2890732286,
+      "weighted_alpha_energy": 30.271691444608976,
+      "observation_energy": 1352401.5607646732,
+      "depth_pair_flips": 476
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o0_c3_s0.22",
+      "epsilon": 0.0005,
+      "rgb_energy": 340553.2296180826,
+      "weighted_alpha_energy": 25.242676775081087,
+      "observation_energy": 340578.47229485767,
+      "depth_pair_flips": 602
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o0_c3_s0.22",
+      "epsilon": 0.001,
+      "rgb_energy": 94073.99345291777,
+      "weighted_alpha_energy": 23.55190095799249,
+      "observation_energy": 94097.54535387576,
+      "depth_pair_flips": 842
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o0_c3_s0.22",
+      "epsilon": 0.002,
+      "rgb_energy": 35066.41533641416,
+      "weighted_alpha_energy": 23.487515010832816,
+      "observation_energy": 35089.902851424995,
+      "depth_pair_flips": 1466
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o0_c3_s0.22",
+      "epsilon": 0.004,
+      "rgb_energy": 18439.76460216482,
+      "weighted_alpha_energy": 23.360544757157037,
+      "observation_energy": 18463.12514692198,
+      "depth_pair_flips": 2598
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o0_c3_s0.22",
+      "epsilon": 0.008,
+      "rgb_energy": 10374.899437127966,
+      "weighted_alpha_energy": 23.235925750388724,
+      "observation_energy": 10398.135362878354,
+      "depth_pair_flips": 5310
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o30_c3_s0.22",
+      "epsilon": 0.00025,
+      "rgb_energy": 1078052.1226845242,
+      "weighted_alpha_energy": 18.43620110419983,
+      "observation_energy": 1078070.5588856284,
+      "depth_pair_flips": 505
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o30_c3_s0.22",
+      "epsilon": 0.0005,
+      "rgb_energy": 310238.12290848215,
+      "weighted_alpha_energy": 17.742465920290623,
+      "observation_energy": 310255.86537440243,
+      "depth_pair_flips": 642
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o30_c3_s0.22",
+      "epsilon": 0.001,
+      "rgb_energy": 100539.11753728244,
+      "weighted_alpha_energy": 17.24129470880363,
+      "observation_energy": 100556.35883199124,
+      "depth_pair_flips": 992
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o30_c3_s0.22",
+      "epsilon": 0.002,
+      "rgb_energy": 43010.67766748825,
+      "weighted_alpha_energy": 17.84011145391165,
+      "observation_energy": 43028.51777894216,
+      "depth_pair_flips": 1584
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o30_c3_s0.22",
+      "epsilon": 0.004,
+      "rgb_energy": 24421.71284831204,
+      "weighted_alpha_energy": 17.308747066731755,
+      "observation_energy": 24439.02159537877,
+      "depth_pair_flips": 2774
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o30_c3_s0.22",
+      "epsilon": 0.008,
+      "rgb_energy": 13627.191633508766,
+      "weighted_alpha_energy": 17.100086370147405,
+      "observation_energy": 13644.291719878913,
+      "depth_pair_flips": 5306
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o60_c3_s0.22",
+      "epsilon": 0.00025,
+      "rgb_energy": 1038136.0173470573,
+      "weighted_alpha_energy": 20.717430335272525,
+      "observation_energy": 1038156.7347773926,
+      "depth_pair_flips": 526
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o60_c3_s0.22",
+      "epsilon": 0.0005,
+      "rgb_energy": 301342.8608248922,
+      "weighted_alpha_energy": 15.84117742725833,
+      "observation_energy": 301358.70200231945,
+      "depth_pair_flips": 681
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o60_c3_s0.22",
+      "epsilon": 0.001,
+      "rgb_energy": 102626.64758882861,
+      "weighted_alpha_energy": 13.986362526886415,
+      "observation_energy": 102640.6339513555,
+      "depth_pair_flips": 1027
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o60_c3_s0.22",
+      "epsilon": 0.002,
+      "rgb_energy": 50530.051132317734,
+      "weighted_alpha_energy": 13.796041832594995,
+      "observation_energy": 50543.84717415033,
+      "depth_pair_flips": 1687
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o60_c3_s0.22",
+      "epsilon": 0.004,
+      "rgb_energy": 23686.929430420067,
+      "weighted_alpha_energy": 13.684518902191357,
+      "observation_energy": 23700.613949322258,
+      "depth_pair_flips": 2927
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o60_c3_s0.22",
+      "epsilon": 0.008,
+      "rgb_energy": 13006.080524256373,
+      "weighted_alpha_energy": 13.39876091569538,
+      "observation_energy": 13019.479285172069,
+      "depth_pair_flips": 5409
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o90_c3_s0.22",
+      "epsilon": 0.00025,
+      "rgb_energy": 1181574.5478215883,
+      "weighted_alpha_energy": 24.538112996012867,
+      "observation_energy": 1181599.0859345843,
+      "depth_pair_flips": 500
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o90_c3_s0.22",
+      "epsilon": 0.0005,
+      "rgb_energy": 350508.8320777011,
+      "weighted_alpha_energy": 17.679588811981823,
+      "observation_energy": 350526.5116665131,
+      "depth_pair_flips": 652
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o90_c3_s0.22",
+      "epsilon": 0.001,
+      "rgb_energy": 121229.73774977453,
+      "weighted_alpha_energy": 15.75714729049491,
+      "observation_energy": 121245.49489706503,
+      "depth_pair_flips": 1006
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o90_c3_s0.22",
+      "epsilon": 0.002,
+      "rgb_energy": 51587.56082905464,
+      "weighted_alpha_energy": 15.984629677677194,
+      "observation_energy": 51603.54545873231,
+      "depth_pair_flips": 1666
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o90_c3_s0.22",
+      "epsilon": 0.004,
+      "rgb_energy": 23917.064628277007,
+      "weighted_alpha_energy": 15.604607268695169,
+      "observation_energy": 23932.6692355457,
+      "depth_pair_flips": 2910
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o90_c3_s0.22",
+      "epsilon": 0.008,
+      "rgb_energy": 10657.286354498454,
+      "weighted_alpha_energy": 15.449952705519458,
+      "observation_energy": 10672.736307203973,
+      "depth_pair_flips": 5308
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o120_c3_s0.22",
+      "epsilon": 0.00025,
+      "rgb_energy": 1033232.869268808,
+      "weighted_alpha_energy": 22.072346877420266,
+      "observation_energy": 1033254.9416156855,
+      "depth_pair_flips": 526
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o120_c3_s0.22",
+      "epsilon": 0.0005,
+      "rgb_energy": 302999.7242639317,
+      "weighted_alpha_energy": 15.5503860785644,
+      "observation_energy": 303015.2746500102,
+      "depth_pair_flips": 681
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o120_c3_s0.22",
+      "epsilon": 0.001,
+      "rgb_energy": 100710.91013660666,
+      "weighted_alpha_energy": 13.76531397527706,
+      "observation_energy": 100724.67545058194,
+      "depth_pair_flips": 1027
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o120_c3_s0.22",
+      "epsilon": 0.002,
+      "rgb_energy": 45294.09827377953,
+      "weighted_alpha_energy": 13.722646129180397,
+      "observation_energy": 45307.82091990871,
+      "depth_pair_flips": 1687
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o120_c3_s0.22",
+      "epsilon": 0.004,
+      "rgb_energy": 19182.150712108094,
+      "weighted_alpha_energy": 13.277487849425338,
+      "observation_energy": 19195.428199957518,
+      "depth_pair_flips": 2927
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o120_c3_s0.22",
+      "epsilon": 0.008,
+      "rgb_energy": 9152.878625380503,
+      "weighted_alpha_energy": 13.138065675693301,
+      "observation_energy": 9166.016691056197,
+      "depth_pair_flips": 5409
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o150_c3_s0.22",
+      "epsilon": 0.00025,
+      "rgb_energy": 1078928.5538583132,
+      "weighted_alpha_energy": 17.20512907756938,
+      "observation_energy": 1078945.758987391,
+      "depth_pair_flips": 505
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o150_c3_s0.22",
+      "epsilon": 0.0005,
+      "rgb_energy": 308336.0822514136,
+      "weighted_alpha_energy": 17.024600825980475,
+      "observation_energy": 308353.1068522396,
+      "depth_pair_flips": 642
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o150_c3_s0.22",
+      "epsilon": 0.001,
+      "rgb_energy": 99156.02649023129,
+      "weighted_alpha_energy": 16.77050947957919,
+      "observation_energy": 99172.79699971087,
+      "depth_pair_flips": 992
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o150_c3_s0.22",
+      "epsilon": 0.002,
+      "rgb_energy": 35433.79143461691,
+      "weighted_alpha_energy": 17.50019351565271,
+      "observation_energy": 35451.29162813257,
+      "depth_pair_flips": 1584
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o150_c3_s0.22",
+      "epsilon": 0.004,
+      "rgb_energy": 16607.313488233296,
+      "weighted_alpha_energy": 16.983843079773358,
+      "observation_energy": 16624.297331313068,
+      "depth_pair_flips": 2774
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o150_c3_s0.22",
+      "epsilon": 0.008,
+      "rgb_energy": 8397.727526150853,
+      "weighted_alpha_energy": 16.831083658333423,
+      "observation_energy": 8414.558609809186,
+      "depth_pair_flips": 5306
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o0_c5_s0.22",
+      "epsilon": 0.00025,
+      "rgb_energy": 1283875.7560054266,
+      "weighted_alpha_energy": 31.244414488267353,
+      "observation_energy": 1283907.000419915,
+      "depth_pair_flips": 480
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o0_c5_s0.22",
+      "epsilon": 0.0005,
+      "rgb_energy": 339664.4838325312,
+      "weighted_alpha_energy": 24.539396229334454,
+      "observation_energy": 339689.0232287605,
+      "depth_pair_flips": 640
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o0_c5_s0.22",
+      "epsilon": 0.001,
+      "rgb_energy": 96097.28089712236,
+      "weighted_alpha_energy": 22.98699152336888,
+      "observation_energy": 96120.26788864573,
+      "depth_pair_flips": 984
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o0_c5_s0.22",
+      "epsilon": 0.002,
+      "rgb_energy": 36512.645482813445,
+      "weighted_alpha_energy": 22.74210006933298,
+      "observation_energy": 36535.38758288278,
+      "depth_pair_flips": 1612
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o0_c5_s0.22",
+      "epsilon": 0.004,
+      "rgb_energy": 18280.09365686707,
+      "weighted_alpha_energy": 22.66205336638704,
+      "observation_energy": 18302.755710233458,
+      "depth_pair_flips": 2816
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o0_c5_s0.22",
+      "epsilon": 0.008,
+      "rgb_energy": 8643.294889713998,
+      "weighted_alpha_energy": 22.59069873582866,
+      "observation_energy": 8665.885588449826,
+      "depth_pair_flips": 5304
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o30_c5_s0.22",
+      "epsilon": 0.00025,
+      "rgb_energy": 1082392.228587961,
+      "weighted_alpha_energy": 25.99801633020572,
+      "observation_energy": 1082418.2266042912,
+      "depth_pair_flips": 526
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o30_c5_s0.22",
+      "epsilon": 0.0005,
+      "rgb_energy": 314551.58187389513,
+      "weighted_alpha_energy": 19.222519809365135,
+      "observation_energy": 314570.8043937045,
+      "depth_pair_flips": 686
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o30_c5_s0.22",
+      "epsilon": 0.001,
+      "rgb_energy": 99549.55956236362,
+      "weighted_alpha_energy": 17.47081752296893,
+      "observation_energy": 99567.0303798866,
+      "depth_pair_flips": 1006
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o30_c5_s0.22",
+      "epsilon": 0.002,
+      "rgb_energy": 50418.35493947822,
+      "weighted_alpha_energy": 17.538710719973366,
+      "observation_energy": 50435.89365019819,
+      "depth_pair_flips": 1656
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o30_c5_s0.22",
+      "epsilon": 0.004,
+      "rgb_energy": 24466.064188847806,
+      "weighted_alpha_energy": 17.00213525962381,
+      "observation_energy": 24483.06632410743,
+      "depth_pair_flips": 2890
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o30_c5_s0.22",
+      "epsilon": 0.008,
+      "rgb_energy": 12020.6162885337,
+      "weighted_alpha_energy": 16.81500780716434,
+      "observation_energy": 12037.431296340865,
+      "depth_pair_flips": 5425
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o60_c5_s0.22",
+      "epsilon": 0.00025,
+      "rgb_energy": 881115.9988852587,
+      "weighted_alpha_energy": 13.41198925769892,
+      "observation_energy": 881129.4108745164,
+      "depth_pair_flips": 544
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o60_c5_s0.22",
+      "epsilon": 0.0005,
+      "rgb_energy": 289442.3757016454,
+      "weighted_alpha_energy": 13.420286199451127,
+      "observation_energy": 289455.7959878448,
+      "depth_pair_flips": 703
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o60_c5_s0.22",
+      "epsilon": 0.001,
+      "rgb_energy": 101788.09076771245,
+      "weighted_alpha_energy": 12.467591567051585,
+      "observation_energy": 101800.5583592795,
+      "depth_pair_flips": 1028
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o60_c5_s0.22",
+      "epsilon": 0.002,
+      "rgb_energy": 47645.28882883153,
+      "weighted_alpha_energy": 12.41516949147439,
+      "observation_energy": 47657.703998323006,
+      "depth_pair_flips": 1671
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o60_c5_s0.22",
+      "epsilon": 0.004,
+      "rgb_energy": 24891.9775019369,
+      "weighted_alpha_energy": 11.999855697301463,
+      "observation_energy": 24903.9773576342,
+      "depth_pair_flips": 2958
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o60_c5_s0.22",
+      "epsilon": 0.008,
+      "rgb_energy": 11442.354988614723,
+      "weighted_alpha_energy": 11.77625624138205,
+      "observation_energy": 11454.131244856106,
+      "depth_pair_flips": 5440
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o90_c5_s0.22",
+      "epsilon": 0.00025,
+      "rgb_energy": 894212.7722646254,
+      "weighted_alpha_energy": 19.801462512224745,
+      "observation_energy": 894232.5737271376,
+      "depth_pair_flips": 504
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o90_c5_s0.22",
+      "epsilon": 0.0005,
+      "rgb_energy": 269597.19399165455,
+      "weighted_alpha_energy": 14.508906246854163,
+      "observation_energy": 269611.7028979014,
+      "depth_pair_flips": 662
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o90_c5_s0.22",
+      "epsilon": 0.001,
+      "rgb_energy": 112698.69516163733,
+      "weighted_alpha_energy": 12.903418999016436,
+      "observation_energy": 112711.59858063635,
+      "depth_pair_flips": 1050
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o90_c5_s0.22",
+      "epsilon": 0.002,
+      "rgb_energy": 49299.544543974625,
+      "weighted_alpha_energy": 12.823296194977571,
+      "observation_energy": 49312.3678401696,
+      "depth_pair_flips": 1680
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o90_c5_s0.22",
+      "epsilon": 0.004,
+      "rgb_energy": 22116.722992021896,
+      "weighted_alpha_energy": 12.440893750911135,
+      "observation_energy": 22129.163885772807,
+      "depth_pair_flips": 3012
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o90_c5_s0.22",
+      "epsilon": 0.008,
+      "rgb_energy": 9470.56286018541,
+      "weighted_alpha_energy": 12.346572623099803,
+      "observation_energy": 9482.90943280851,
+      "depth_pair_flips": 5492
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o120_c5_s0.22",
+      "epsilon": 0.00025,
+      "rgb_energy": 879913.8972730936,
+      "weighted_alpha_energy": 12.047510844201145,
+      "observation_energy": 879925.9447839378,
+      "depth_pair_flips": 544
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o120_c5_s0.22",
+      "epsilon": 0.0005,
+      "rgb_energy": 291868.72812501696,
+      "weighted_alpha_energy": 12.875177725898144,
+      "observation_energy": 291881.6033027429,
+      "depth_pair_flips": 703
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o120_c5_s0.22",
+      "epsilon": 0.001,
+      "rgb_energy": 98555.90508325258,
+      "weighted_alpha_energy": 12.35179509238897,
+      "observation_energy": 98568.25687834497,
+      "depth_pair_flips": 1028
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o120_c5_s0.22",
+      "epsilon": 0.002,
+      "rgb_energy": 41206.300155296514,
+      "weighted_alpha_energy": 11.932117342306242,
+      "observation_energy": 41218.23227263882,
+      "depth_pair_flips": 1671
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o120_c5_s0.22",
+      "epsilon": 0.004,
+      "rgb_energy": 18104.16667160497,
+      "weighted_alpha_energy": 11.533914818908322,
+      "observation_energy": 18115.700586423878,
+      "depth_pair_flips": 2958
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o120_c5_s0.22",
+      "epsilon": 0.008,
+      "rgb_energy": 7919.205145881846,
+      "weighted_alpha_energy": 11.340315112747712,
+      "observation_energy": 7930.545460994594,
+      "depth_pair_flips": 5440
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o150_c5_s0.22",
+      "epsilon": 0.00025,
+      "rgb_energy": 1025516.2334675526,
+      "weighted_alpha_energy": 24.514746144673925,
+      "observation_energy": 1025540.7482136972,
+      "depth_pair_flips": 526
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o150_c5_s0.22",
+      "epsilon": 0.0005,
+      "rgb_energy": 307218.75481209264,
+      "weighted_alpha_energy": 18.381763210661287,
+      "observation_energy": 307237.1365753033,
+      "depth_pair_flips": 686
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o150_c5_s0.22",
+      "epsilon": 0.001,
+      "rgb_energy": 93221.52940854256,
+      "weighted_alpha_energy": 17.30941261205678,
+      "observation_energy": 93238.83882115461,
+      "depth_pair_flips": 1006
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o150_c5_s0.22",
+      "epsilon": 0.002,
+      "rgb_energy": 37480.79263073101,
+      "weighted_alpha_energy": 16.697824585709682,
+      "observation_energy": 37497.49045531672,
+      "depth_pair_flips": 1656
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o150_c5_s0.22",
+      "epsilon": 0.004,
+      "rgb_energy": 16137.262352843183,
+      "weighted_alpha_energy": 16.389077702098977,
+      "observation_energy": 16153.651430545282,
+      "depth_pair_flips": 2890
+    },
+    {
+      "camera": "base_right",
+      "mode": "normal_o150_c5_s0.22",
+      "epsilon": 0.008,
+      "rgb_energy": 7679.584108206919,
+      "weighted_alpha_energy": 16.273767562143004,
+      "observation_energy": 7695.857875769062,
+      "depth_pair_flips": 5425
+    }
+  ],
+  "interpretation_rule": "This diagnostic explains E3 v1 failure modes and cannot replace or pass the preregistered E3 v1 experiment."
+}
