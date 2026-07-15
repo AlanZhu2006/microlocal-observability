@@ -63,3 +63,19 @@ finite-amplitude decoder is dominated by nonlinear bias rather than image noise.
 The next bounded question is therefore whether v1 failed because its numerical
 measurement regime is invalid, or whether a stable measurement still shows no
 directional/matched-pair/NBV effect.
+
+## E3 v1 numerical diagnosis
+
+An exact repeat rules out run corruption and ordinary stochasticity. The full
+mode metrics, recovery aggregates, selections, and gates replay exactly. The
+finite-difference energy instead increases steeply as the step shrinks, from
+`1.50e5` at epsilon `2e-3` to `4.90e6` at `2.5e-4` for the same mode. Official
+gsplat therefore exposes a deterministic non-smooth or quantized forward path
+at the preregistered perturbation scale.
+
+This numerical defect does not hide a near-pass: epsilon diagnostics at
+`5e-4`, `1e-3`, and `2e-3` all retain zero matched pairs, less than `1.4x`
+directional variation, and a negative NBV advantage. The controlled construction
+currently lacks both a valid infinitesimal measurement and the desired practical
+effect. Further work is diagnostic only unless a separately preregistered E3 v2
+changes the renderer/scene/probe contract.

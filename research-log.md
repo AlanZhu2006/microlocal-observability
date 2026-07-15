@@ -52,3 +52,20 @@ Next: run the unchanged E3 v1 config on the official gsplat CUDA backend.
 Decision: preserve E3 v1 as Fail. Diagnose renderer determinism, epsilon scale,
 and finite-amplitude nonlinearity using separately preregistered diagnostic
 artifacts; do not edit or overwrite the v1 result/config.
+
+## 2026-07-15 — D0/D1/D2 finite-difference diagnostics
+
+- An unchanged repeat reproduced all full-mode diagnostics, recovery aggregates,
+  selected views, and gates exactly; preview images are byte-identical. Only
+  Hutchinson diagonal estimates showed negligible CUDA-reduction drift.
+- Reducing epsilon to `5e-4` worsened FD relative difference to `1.163085`;
+  increasing it to `2e-3` improved the statistic to `0.884596`, still far above
+  the `0.10` gate.
+- First-mode energy diverges as epsilon shrinks: `149,512` at `2e-3`, `386,660`
+  at `1e-3`, `1,297,629` at `5e-4`, and inferred `4,904,335` at `2.5e-4`.
+- Every epsilon diagnostic still has directional ratio `<1.4x`, zero matched
+  pairs, and negative mode-aware RMSE improvement.
+
+Decision: renderer replay is deterministic, but the v1 finite difference is not
+converged. Keep scientific and numerical failures separate and localize the
+non-smooth image contribution before concluding the diagnosis.
