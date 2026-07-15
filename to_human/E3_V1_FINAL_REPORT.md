@@ -66,7 +66,7 @@ rasterizer 中既可稳定测量，又能改善 targeted next-best-view。
 
 ### 3.1 Provenance
 
-- 上游 preregistration revision：`23d473410378e8791250a4ce142b328d45b20577`；
+- 上游 preregistration revision：`23d4734359eb2b02e73e0b235d3ce4291b8fcb02`；
 - 正式运行前 revision：`91231019a3415615fb5b2d1b61503eed07b5bb65`；
 - 正式结果 commit：`3da053c5f55008b3fc9368424b9ba9bb8b836e3d`；
 - frozen config SHA-256：
@@ -246,4 +246,3 @@ python scripts/diagnose_e3_color_order_linearity.py \
 
 这不是“任务没完成”，而是按照预注册规则完成后得到的负结果。完整完成的含义是
 保留失败、解释失败、划清仍可主张与不可主张的边界，并在证据不支持时停止。
-

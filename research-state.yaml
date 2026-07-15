@@ -3,7 +3,7 @@ workspace: /home/chatsign/data/data-002/microlocal_observability_workspace
 date_started: 2026-07-15
 source:
   repository: https://github.com/AlanZhu2006/microlocal-observability
-  preregistration_revision: 23d473410378e8791250a4ce142b328d45b20577
+  preregistration_revision: 23d4734359eb2b02e73e0b235d3ce4291b8fcb02
 research_question: >-
   Does a finite-scale coherent cross-Gaussian mode score preserve renderer
   information discarded by scalar or diagonal summaries, and does it improve
