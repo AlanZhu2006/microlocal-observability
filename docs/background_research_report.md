@@ -318,7 +318,7 @@ f=f_{\mathrm{visible}}+f_{\mathrm{prior}}.
 
 ### 当前决策
 
-**Go for controlled E3.**
+**Historical pre-run decision: Go for controlled E3 (executed and superseded by Section 11).**
 
 在 E3 通过前，不建立大仓库、不训练大模型、不写泛化到所有 3D uncertainty 的宏大叙事。下一步只验证一个命题：
 
