@@ -65,6 +65,31 @@ Predictions:
   relationship;
 - smooth nonlinearity: energies converge as epsilon decreases.
 
+### D4 — uniform-color order control
+
+Run `scripts/diagnose_e3_color_order_linearity.py` under the separately frozen
+`configs/e3_color_order_linearity_diagnostic.json`. Keep geometry, opacity,
+camera sets, mode vectors, and gsplat settings fixed; replace only per-Gaussian
+colors by their common mean.
+
+Prediction: if non-convergent RGB energy is caused by differently colored
+contributors swapping hard depth order, uniform color should collapse RGB
+energy onto the smooth alpha response and greatly improve epsilon convergence.
+If it does not, projection/binning or another non-smooth geometry path remains.
+
+### D5 — finite-amplitude linearity matrix
+
+For original and uniform colors, scan derivative epsilon
+`[2.5e-4, 5e-4, 1e-3, 2e-3, 4e-3, 8e-3]` and true amplitude
+`[2.5e-4, 5e-4, 1e-3, 2e-3, 4e-3, 6e-3, 8e-3]` over all twelve modes and the
+base, base+`az_p30`, and base+`az_p50` camera sets. Record noise-free estimated
+to true amplitude ratio, derivative/secant cosine, and orthogonal residual.
+
+Prediction: v1's original-color `epsilon=1e-3`, amplitude `6e-3` cells should
+reproduce severe underestimation. If uniform color restores ratios and alignment
+near one, the recovery bias is downstream of depth-order derivative pollution.
+This diagnostic does not search for a passing epsilon or redefine E3.
+
 ## Interpretation rules
 
 1. Do not edit `configs/e3_panel.json` or overwrite its result directory.
@@ -74,4 +99,3 @@ Predictions:
    pairs, and no NBV advantage, close controlled E3 as a scientific No-Go.
 5. Any redesigned scene, probe bank, or candidate set is E3 v2 and requires a
    new preregistration; it is not part of these diagnostics.
-
