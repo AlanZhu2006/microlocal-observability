@@ -1,0 +1,78 @@
+project: microlocal-observability
+workspace: /home/chatsign/data/data-002/microlocal_observability_workspace
+date_started: 2026-07-15
+source:
+  repository: https://github.com/AlanZhu2006/microlocal-observability
+  preregistration_revision: 23d4734359eb2b02e73e0b235d3ce4291b8fcb02
+research_question: >-
+  Does a finite-scale coherent cross-Gaussian mode score preserve renderer
+  information discarded by scalar or diagonal summaries, and does it improve
+  targeted next-best-view selection on the official gsplat CUDA renderer?
+status: concluded_terminal_no_go
+decision: e3_v1_fail_e3_v2_fail_stop_without_e4_or_training
+protocol:
+  e3_v1_config: configs/e3_panel.json
+  e3_v1_result: experiments/results/e3_gsplat/result.json
+  e3_v1_decision: formal_fail_immutable
+  e3_v2_config: configs/e3_v2_vjp.json
+  e3_v2_protocol: docs/e3_v2_vjp_protocol.md
+  e3_v2_output: experiments/results/e3_v2_vjp/result.json
+  e3_v2_frozen_after_protocol_commit: true
+  gates_must_not_move_after_results: true
+  evidence_backend: gsplat
+  derivative_contract: shared_reverse_mode_vjp_sketches_only
+remote:
+  branch: experiment/e3-v2-vjp-aduaed16623wklx
+  result_revision: f1896fc7c41999f42cdd2a5c33aa6ad9fa80c6bc
+  result_revision_verified_with_ls_remote: true
+completed:
+  - repository_and_document_audit
+  - source_and_test_audit
+  - local_gpu_discovery
+  - unit_and_compile_checks
+  - e0_e2_reproduction
+  - reference_smoke
+  - formal_e3_gsplat_v1
+  - finite_difference_determinism_and_epsilon_diagnosis
+  - image_space_discontinuity_localization
+  - uniform_albedo_depth_order_control
+  - finite_amplitude_bias_diagnosis
+  - result_audit_and_documentation
+  - independent_e3_v1_methodology_audit
+  - preregistration_sha_correction
+  - shared_vjp_estimator_unit_validation
+  - commit_frozen_e3_v2_protocol
+  - formal_e3_v2_cuda_run
+  - independent_e3_v2_result_recomputation
+  - terminal_e3_v2_analysis_and_documentation
+  - remote_branch_push
+pending: []
+environment_snapshot:
+  gpu: NVIDIA RTX A6000
+  gpu_memory_mib: 49140
+  driver: 595.71.05
+  nvcc: "12.4"
+  python: "3.10.12"
+  torch: 2.7.1+cu126
+  torch_cuda: "12.6"
+  gsplat: 1.5.3
+claim_boundary: >-
+  E0-E2 are controlled falsification evidence only. E3 is controlled synthetic
+  3DGS mechanism evidence only. E3 v1 formally failed its measurement contract
+  because full and diagonal scores did not use the same Jacobian. E3 v2 corrected
+  that mismatch and found credible moderate cross-term structure: its
+  closest-to-passing H1 pair has a 1.6647x full-energy ratio, while individual
+  full/diagonal ratios span 1.3430x-2.3075x. It did not reach the preregistered
+  2x large-effect gate, and exact overlap-order ties cause catastrophic
+  finite-residual calibration. Its nominal NBV gain is not admissible evidence.
+  No natural-scene, large-scale active-mapping, E4, or training claim is
+  authorized.
+retained_methodological_finding: >-
+  Near hard depth-order boundaries, even a full local Fisher matrix that is
+  richer than its diagonal is not reliable finite-scene evidence because the
+  single autograd branch need not describe residuals crossing nearby sorting
+  strata.
+future_seed_not_started: >-
+  Ordering-marginalized or finite-radius observability would require a separate
+  literature audit, workspace, problem definition, and preregistration. It is
+  not an E3 rescue and is not active in this archived project.

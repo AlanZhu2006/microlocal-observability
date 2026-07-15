@@ -13,4 +13,9 @@ E3 不在这里复制一次性脚本；正式入口为：
 
 ```bash
 python -m microlocal_observability.e3 --help
+python -m microlocal_observability.e3_v2 --help
 ```
+
+`e3` 是永久封存的 finite-difference v1。`e3_v2` 是已经完成的终局
+same-Jacobian VJP-only run；正式 raw result 已位于
+`experiments/results/e3_v2_vjp/`，不得覆盖或作为调参入口重跑。

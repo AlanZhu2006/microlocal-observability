@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Protocol
+from typing import Any, Protocol
 
 import torch
 
@@ -16,6 +16,7 @@ class RenderBatch:
     rgb: torch.Tensor
     alpha: torch.Tensor
     observation: torch.Tensor
+    meta: dict[str, Any] | None = None
 
 
 class Renderer(Protocol):
@@ -41,7 +42,7 @@ class GsplatRenderer:
         backgrounds = torch.zeros(
             (len(cameras), 3), dtype=scene.means.dtype, device=scene.means.device
         )
-        rgb, alpha, _ = self._rasterization(
+        rgb, alpha, meta = self._rasterization(
             means=scene.means,
             quats=scene.quaternions,
             scales=scene.scales,
@@ -59,7 +60,7 @@ class GsplatRenderer:
             packed=False,
         )
         observation = torch.cat((rgb, self.alpha_weight * alpha), dim=-1)
-        return RenderBatch(rgb=rgb, alpha=alpha, observation=observation)
+        return RenderBatch(rgb=rgb, alpha=alpha, observation=observation, meta=meta)
 
 
 class ReferenceRenderer:

@@ -318,8 +318,36 @@ f=f_{\mathrm{visible}}+f_{\mathrm{prior}}.
 
 ### 当前决策
 
-**Go for controlled E3.**
+**Historical pre-run decision: Go for controlled E3 (executed and superseded by Section 11).**
 
 在 E3 通过前，不建立大仓库、不训练大模型、不写泛化到所有 3D uncertainty 的宏大叙事。下一步只验证一个命题：
 
 > 同一空间位置和相近 scalar uncertainty 下，真实 3D renderer 是否存在方向相关的跨 Gaussian 可恢复模式，并且该 symbol 能指导更好的补拍视角。
+
+## 11. 2026-07-15 post-E3 addendum
+
+本报告原先的 **Go for controlled E3** 已执行完毕，结果为 **E3 v1 Fail**，因此该
+历史决策被下面结论取代：
+
+- 官方 `gsplat==1.5.3`、RTX A6000 正式运行只通过 2/6 gates；
+- directional ratio `1.277x`、matched pair 0、mode-aware NBV 比最佳 scalar
+  差 `0.594%`；
+- finite difference 还受近共面彩色 Gaussians 的 hard depth-order swaps 污染；
+- uniform-color control 能消除大部分数值发散并恢复 amplitude calibration，证明
+  v1 measurement design 不满足 fixed-order 局部光滑假设；
+- 诊断不能追溯性地改变 v1，且没有提供 NBV/matched-pair 正结果。
+
+独立审计随后确认 v1 的 full secant 与 diagonal VJP 不属于同一 Jacobian，因此
+只允许一次预注册 VJP-only v2。该终局实验现已完成：estimator convergence 通过，
+但 directional ratio 只有 `1.7638x`、`>=2x` matched pairs 仍为 0。最接近的
+equal-diagonal pair 在 diagonal 只差 `0.4388%` 时具有 `1.6647x` full ratio，
+所以中等 cross-term structure 可信存在，但没有达到预注册的大效应标准。同时
+12/12 modes 因 exact overlap-order ties 失败，noise-free calibration median
+absolute relative bias 为 `262.16`、median cosine 为 `0.0250`。nominal
+`+22.81%` NBV gate 因 calibration invalid 不构成恢复证据。
+
+最终决策：**E3 v1 Fail；E3 v2 Fail；No-Go for E4, large-model training, or
+paper-level 3DGS claims.** 数学问题定义和 E0-E2 受控反例保留，但真实 3DGS 主张
+未验证，且终局协议禁止第三次 rescue experiment。更底层的归档结论是：hard
+sorting boundary 附近，即使 full single-branch Fisher 比 diagonal 更丰富，也不
+能自动成为可靠的 finite-scene evidence。

@@ -73,13 +73,24 @@ R(\sigma,c)(r)=\int T(t)\sigma(r(t))c(r(t),d)\,dt.
 
 ### Mode score
 
-E3 用中心差分近似 JVP：
+历史 E3 v1 用中心差分近似 JVP：
 
 \[
 J\psi\approx\frac{R(\theta+\epsilon\psi)-R(\theta-\epsilon\psi)}{2\epsilon}.
 \]
 
-优点是只依赖 renderer forward，避免 custom CUDA forward-mode 支持问题。缺点是必须做 epsilon stability test。
+优点是只依赖 renderer forward，避免 custom CUDA forward-mode 支持问题；但 v1
+实际跨越 hard sorting boundaries，产生不收敛的 RGB secant energy。
+
+终局 E3 v2 改为对 image-space Rademacher probe 做 reverse-mode VJP：
+
+\[
+g_k=J^Tz_k,
+\qquad
+\widehat{\|J\psi\|^2}=\frac1K\sum_k(g_k^T\psi)^2.
+\]
+
+它不形成 Jacobian、不需要 forward-mode JVP，一次 backward 同时计算全部 modes。
 
 ### Diagonal Fisher
 
@@ -90,7 +101,18 @@ z_i\in\{-1,+1\},\quad g=J^Tz,
 \quad \mathbb E[g_i^2]=(J^TJ)_{ii}.
 \]
 
-它需要 renderer backward，但不需要 Hessian，也不形成 Jacobian。
+v2 的 diagonal 不再由另一套 measurement 单独生成，而是直接复用 full score 的
+同一批 `g_k`：
+
+\[
+\widehat{\operatorname{diag}(J^TJ)}=\frac1K\sum_k g_k\odot g_k.
+\]
+
+这样 full 与 diagonal 确实查询同一个 camera、sorting branch、seed 和 Jacobian。
+两批独立 256-probe banks 的 convergence 全部通过，但 frozen mode bank 的 full
+energy range 只有 `1.7638x`、`>=2x` matched pairs 为 0。最接近通过 H1 的 pair
+仍有 `1.6647x` full separation，说明中等 cross terms 存在；但 exact sorting ties
+使这个 single-branch quadratic form 无法校准到 finite-scene residual。
 
 ## 7. 理论风险
 
@@ -99,3 +121,9 @@ z_i\in\{-1,+1\},\quad g=J^Tz,
 3. `probe dependence`：有限 \(h\) 下结果依赖 probe family；需要跨尺度稳定性。
 4. `gauge dependence`：不同 scene parameterization 可能产生不同 mode energy。
 5. `noise metric`：RGB、alpha、perceptual feature 或 photometric covariance 会改变 \(\Sigma_n\) 和 observability。
+
+E3 v2 将第一项风险提升为终局方法学结论：在 hard-sorted renderer 的 strata
+边界附近，即使 full local Fisher 比 diagonal 更丰富，当前单一排序分支上的
+`J^T J` 也不一定是有限扰动的可靠 evidence。跨排序 strata 的 marginalized
+observability 或有限半径 distinguishability 只能作为独立后续问题重新定义，不能
+作为本次 E3 的事后补救。

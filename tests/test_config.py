@@ -23,6 +23,30 @@ class ConfigTest(unittest.TestCase):
         self.assertLessEqual(gates["matched_diagonal_relative_max"], 0.05)
         self.assertGreaterEqual(gates["mode_aware_rmse_improvement_min"], 0.10)
 
+    def test_e3_v2_preserves_scene_camera_and_mode_contract(self) -> None:
+        v1 = json.loads((ROOT / "configs/e3_panel.json").read_text(encoding="utf-8"))
+        v2 = json.loads((ROOT / "configs/e3_v2_vjp.json").read_text(encoding="utf-8"))
+        for key in ("image", "scene", "cameras", "modes"):
+            self.assertEqual(v2[key], v1[key], key)
+        self.assertNotIn("derivative_epsilon", v2["vjp"])
+        self.assertEqual(v2["vjp"]["probe_distribution"], "rademacher")
+        self.assertNotEqual(
+            v2["vjp"]["selection_seed_offset"],
+            v2["vjp"]["evaluation_seed_offset"],
+        )
+
+    def test_e3_v2_terminal_thresholds_are_locked(self) -> None:
+        config = json.loads(
+            (ROOT / "configs/e3_v2_vjp.json").read_text(encoding="utf-8")
+        )
+        self.assertEqual(config["vjp"]["prefix_samples"], [64, 128, 256])
+        self.assertEqual(config["vjp"]["samples_per_bank"], 256)
+        gates = config["gates"]
+        self.assertLessEqual(gates["matched_diagonal_relative_max"], 0.05)
+        self.assertGreaterEqual(gates["matched_full_ratio_min"], 2.0)
+        self.assertGreaterEqual(gates["mode_aware_rmse_improvement_min"], 0.10)
+        self.assertEqual(gates["order_valid_mode_fraction_min"], 1.0)
+
     def test_frozen_cpu_baselines_all_pass(self) -> None:
         result_dir = ROOT / "experiments/results/baseline"
         for filename, key in (

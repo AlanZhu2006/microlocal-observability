@@ -1,0 +1,232 @@
+{
+  "experiment": "microlocal_observability_e1_alpha_renderer",
+  "forward_model": "nonlinear alpha compositing; analytic Jacobian with respect to density",
+  "configuration": {
+    "grid_size": 40,
+    "rays_per_view": 60,
+    "samples_per_ray": 120,
+    "base_view_normals_deg": [
+      0.0,
+      8.0
+    ],
+    "probe_angles_deg": [
+      0.0,
+      10.0,
+      20.0,
+      30.0,
+      40.0,
+      50.0,
+      60.0,
+      70.0,
+      80.0,
+      90.0,
+      100.0,
+      110.0,
+      120.0,
+      130.0,
+      140.0,
+      150.0,
+      160.0,
+      170.0
+    ],
+    "target_angle_deg": 90.0
+  },
+  "derivative_check": {
+    "epsilon": 0.0001,
+    "relative_error": 1.2216065422101776e-07
+  },
+  "jacobian": {
+    "shape": [
+      120,
+      1600
+    ],
+    "numerical_rank": 90,
+    "condition_number_nonzero": 337.0207391341502
+  },
+  "directional_test": {
+    "most_recoverable_angle_deg": 0.0,
+    "least_recoverable_angle_deg": 110.0,
+    "best_recoverable_fraction": 0.8262250626752491,
+    "worst_recoverable_fraction": 2.118118631445197e-06,
+    "recovery_gap": 0.8262229445566176,
+    "diagonal_score_cv": 0.0004543631238412383,
+    "diagonal_projector_score_cv": 0.0007604781813886328,
+    "full_fisher_normalized_by_angle": [
+      1.0,
+      0.8043118234944169,
+      0.022619190003778503,
+      5.0334455056898795e-05,
+      5.2446544330486574e-05,
+      0.00018181600069006195,
+      4.739828495972092e-05,
+      5.4434745980834506e-06,
+      3.861950622449089e-06,
+      3.6203259873173987e-06,
+      1.8232829672753818e-06,
+      3.744451716083146e-06,
+      6.279247909039766e-06,
+      4.574273219342474e-05,
+      0.0007565217891419971,
+      0.0014305418346664846,
+      0.00022351166082586383,
+      0.07324369490807549
+    ],
+    "diagonal_fisher_normalized_by_angle": [
+      0.9994505893082428,
+      0.998464491666037,
+      0.998224136610255,
+      0.9981530323772524,
+      0.9984279188896978,
+      0.9984032933500383,
+      1.0,
+      0.9986305739196255,
+      0.9987370109536688,
+      0.9987819510796864,
+      0.9983106140365622,
+      0.9980316348197232,
+      0.9983560947454319,
+      0.9984009138518272,
+      0.9986547568612245,
+      0.9984392116947205,
+      0.9985494536791566,
+      0.9986703657574543
+    ],
+    "recoverable_fraction_by_angle": [
+      0.8262250626752491,
+      0.65509189891418,
+      0.017290800953016286,
+      4.082990695730898e-05,
+      8.60076934608582e-05,
+      0.0006832956530201195,
+      0.0011756580828073463,
+      0.00017280289127280814,
+      5.591013059953934e-06,
+      5.573834919711281e-05,
+      4.0380559419690934e-06,
+      2.118118631445197e-06,
+      1.247883812118578e-05,
+      5.37360969400891e-05,
+      0.0006973019683260943,
+      0.0014263269770236199,
+      0.00018732889449995667,
+      0.05559119078686314
+    ]
+  },
+  "next_view_test": {
+    "base_target_recoverable_fraction": 5.573834919711281e-05,
+    "targeted_view": {
+      "view_normal_deg": 90.0,
+      "target_recoverable_fraction": 0.5657272942841606,
+      "target_recovery_gain": 0.5656715559349634,
+      "scalar_fisher_gain": 0.07326318528747121
+    },
+    "median_candidate_recovery_gain": 0.00011474272224693727,
+    "targeted_to_median_gain_ratio": 4929.912284263087,
+    "scalar_fisher_selected_view": {
+      "view_normal_deg": 70.0,
+      "target_recoverable_fraction": 0.00034733367385313493,
+      "target_recovery_gain": 0.00029159532465602213,
+      "scalar_fisher_gain": 0.08203838771220374
+    },
+    "candidates": [
+      {
+        "view_normal_deg": 20.0,
+        "target_recoverable_fraction": 0.0001204278251466819,
+        "target_recovery_gain": 6.46894759495691e-05,
+        "scalar_fisher_gain": 0.07503977805635144
+      },
+      {
+        "view_normal_deg": 30.0,
+        "target_recoverable_fraction": 0.00010634285308144093,
+        "target_recovery_gain": 5.060450388432812e-05,
+        "scalar_fisher_gain": 0.07733271216413638
+      },
+      {
+        "view_normal_deg": 40.0,
+        "target_recoverable_fraction": 0.00012646891749361314,
+        "target_recovery_gain": 7.073056829650033e-05,
+        "scalar_fisher_gain": 0.07928448179067553
+      },
+      {
+        "view_normal_deg": 50.0,
+        "target_recoverable_fraction": 9.581782705029466e-05,
+        "target_recovery_gain": 4.007947785318185e-05,
+        "scalar_fisher_gain": 0.08095830134843929
+      },
+      {
+        "view_normal_deg": 60.0,
+        "target_recoverable_fraction": 0.00010369143591653481,
+        "target_recovery_gain": 4.7953086719422e-05,
+        "scalar_fisher_gain": 0.0820084454618272
+      },
+      {
+        "view_normal_deg": 70.0,
+        "target_recoverable_fraction": 0.00034733367385313493,
+        "target_recovery_gain": 0.00029159532465602213,
+        "scalar_fisher_gain": 0.08203838771220374
+      },
+      {
+        "view_normal_deg": 80.0,
+        "target_recoverable_fraction": 0.06294766696009774,
+        "target_recovery_gain": 0.06289192861090062,
+        "scalar_fisher_gain": 0.08119346388268503
+      },
+      {
+        "view_normal_deg": 90.0,
+        "target_recoverable_fraction": 0.5657272942841606,
+        "target_recovery_gain": 0.5656715559349634,
+        "scalar_fisher_gain": 0.07326318528747121
+      },
+      {
+        "view_normal_deg": 100.0,
+        "target_recoverable_fraction": 0.0661517610664366,
+        "target_recovery_gain": 0.06609602271723948,
+        "scalar_fisher_gain": 0.07863249684068355
+      },
+      {
+        "view_normal_deg": 110.0,
+        "target_recoverable_fraction": 0.0005998898849695438,
+        "target_recovery_gain": 0.000544151535772431,
+        "scalar_fisher_gain": 0.07747689101941112
+      },
+      {
+        "view_normal_deg": 120.0,
+        "target_recoverable_fraction": 0.00012571305210636323,
+        "target_recovery_gain": 6.997470290925042e-05,
+        "scalar_fisher_gain": 0.07639520277266164
+      },
+      {
+        "view_normal_deg": 130.0,
+        "target_recoverable_fraction": 0.00013257375247040096,
+        "target_recovery_gain": 7.683540327328815e-05,
+        "scalar_fisher_gain": 0.07496099170810637
+      },
+      {
+        "view_normal_deg": 140.0,
+        "target_recoverable_fraction": 0.0001816317867961004,
+        "target_recovery_gain": 0.0001258934375989876,
+        "scalar_fisher_gain": 0.07330690670445275
+      },
+      {
+        "view_normal_deg": 150.0,
+        "target_recoverable_fraction": 0.00017048107144405008,
+        "target_recovery_gain": 0.00011474272224693727,
+        "scalar_fisher_gain": 0.07141881797232301
+      },
+      {
+        "view_normal_deg": 160.0,
+        "target_recoverable_fraction": 0.000193097469539732,
+        "target_recovery_gain": 0.0001373591203426192,
+        "scalar_fisher_gain": 0.06931928679779974
+      }
+    ]
+  },
+  "gates": {
+    "analytic_jacobian_matches_finite_difference": true,
+    "directional_recovery_gap_gt_0_35": true,
+    "diagonal_fisher_nearly_orientation_blind": true,
+    "targeted_view_beats_median_by_3x": true
+  },
+  "e1_pass": true,
+  "scope": "This validates the distinction for a NeRF-style alpha compositor linearized around a smooth 2D field. It does not yet establish the principal symbol for perspective 3D rendering, occlusion boundaries, or 3DGS."
+}
