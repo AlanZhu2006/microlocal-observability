@@ -102,3 +102,26 @@ isolated.
 Final decision: E3 v1 remains Fail, and the project closes as a controlled
 No-Go. Do not enter E4, train a large model, or make paper-level 3DGS/NBV claims.
 Any restart must be a separately preregistered E3 v2.
+
+## 2026-07-15 — independent audit and terminal E3 v2 preregistration
+
+- Verified the remote/local v1 branch at `6668b11` and preserved every v1 raw
+  result and diagnostic artifact unchanged.
+- Confirmed that the documented upstream preregistration SHA was invalid;
+  corrected it to the existing commit
+  `23d4734359eb2b02e73e0b235d3ce4291b8fcb02` in a standalone commit.
+- Tightened the methodological diagnosis: v1 full energy used a secant with
+  sorting-order jumps, while diagonal Fisher used the local autograd branch.
+  Zero matched pairs and negative NBV therefore did not compare the same
+  Jacobian and cannot independently falsify H1/H2.
+- Opened the isolated branch `experiment/e3-v2-vjp-aduaed16623wklx`. E3 v1
+  remains a formal Fail; E4 and training remain prohibited.
+- Implemented a shared-sketch estimator where one `g_k=J^Tz_k` supplies full,
+  diagonal, and trace statistics for all twelve modes. An explicit linear-
+  Jacobian unit test verifies every gradient, projection, and diagonal sample.
+- Added two independent 256-probe banks, projected-overlap sorting margins,
+  order-safe noise-free calibration, held-out NBV recovery, and nine frozen
+  gates in `docs/e3_v2_vjp_protocol.md` and `configs/e3_v2_vjp.json`.
+
+Next: commit the complete frozen protocol from a clean, fully tested tree; only
+then execute the single official gsplat/CUDA E3 v2 result.

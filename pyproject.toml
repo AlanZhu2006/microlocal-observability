@@ -17,6 +17,7 @@ classifiers = [
 
 [project.scripts]
 microlocal-e3 = "microlocal_observability.e3:main"
+microlocal-e3-v2 = "microlocal_observability.e3_v2:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

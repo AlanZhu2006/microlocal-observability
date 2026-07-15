@@ -6,6 +6,15 @@ workspace：`/home/chatsign/data/data-002/microlocal_observability_workspace`
 
 ## 结论先行
 
+> **独立审计补记（2026-07-15）：** v1 的正式 Fail 与全部 raw metrics 永久保留；
+> 但其 full score 是包含 sorting-order jump 的 finite-difference secant，diagonal
+> Fisher 是当前排序分支上的 autograd VJP。两者不是同一个 Jacobian，因此
+> `0 matched pairs` 与 NBV failure 不能作为原始 same-Jacobian 假设的有效否证。
+> 唯一获准的终局检验是另行预注册的 VJP-only E3 v2；仍不进入 E4 或训练。
+
+以下正文保留 v1 收题时的原始报告语境；与补记冲突的理论解释以补记为准，原始
+数值、gates 和 Fail 决策不变。
+
 任务已经执行到预注册决策终点。E0-E2 在当前机器重新复现并全部通过；唯一未完成
 的官方 gsplat/CUDA E3 v1 已在 RTX A6000 上正式运行，结果为 **Fail（2/6 gates）**。
 

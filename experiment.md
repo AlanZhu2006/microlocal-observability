@@ -2,6 +2,11 @@
 
 版本：E3 preregistration v1，2026-07-15
 
+> 历史状态：本文件完整保留 E3 v1 的冻结协议。v1 正式结果为 Fail，且不得覆盖。
+> 独立审计确认其 full finite-difference secant 与 diagonal VJP 不属于同一 Jacobian。
+> 唯一获准的终局 E3 v2 已另行预注册在
+> `docs/e3_v2_vjp_protocol.md` 与 `configs/e3_v2_vjp.json`。
+
 ## 1. 总假设
 
 设 \(H=J^T J\)。传统 scalar/diagonal 表示只保留 \(H_{ii}\)，因此可能无法区分依赖跨 primitive 项 \(H_{ij}\) 的相干模式：
@@ -190,3 +195,15 @@ bash scripts/run_e3.sh --overwrite
 - parallax heuristic 达到同样结果；
 - 结果只在一个手工 orientation 或一个 epsilon 下成立；
 - 真实 checkpoint E4 上没有 matched equal-scalar pairs。
+
+## 9. E3 v2 terminal amendment
+
+E3 v2 不修改上述任何 v1 规则或结果。它保持 scene、颜色、camera、mode bank 和
+observation 不变，只把 full 与 diagonal measurement 改为同一批
+`g_k=J^Tz_k`。两批独立的 256-probe banks 分别负责 selection 和 held-out
+evaluation；另加 estimator convergence、projected-overlap order margin、
+noise-free calibration 和 selector diversity gates。
+
+完整公式、阈值、终局解释和唯一输出路径见
+`docs/e3_v2_vjp_protocol.md`。v2 后不允许通过换 scene、颜色、相机、阈值或
+amplitude 搜索继续迭代，也不自动进入 E4。

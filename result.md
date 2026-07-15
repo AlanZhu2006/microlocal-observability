@@ -10,9 +10,10 @@
 | E1 | Pass | 否 | 否 | 非线性 alpha renderer 中仍成立 |
 | E2 | Pass | 否 | 否 | coordinate deformation coherent modes 中仍成立 |
 | E3 v1 | Fail | 是 | 否 | 受控 synthetic 3DGS 未通过四项 gate；保留负结果并进入数值诊断 |
+| E3 v2 | Preregistered | 待运行 | 否 | 共享 VJP sketches 的终局同一 Jacobian 检验 |
 
-当前决策：**E3 v1 Fail；只做诊断，不进入 E4 或扩大主张。** 尚不能声称真实
-3DGS 或自然场景上的有效性。
+当前决策：**E3 v1 永久 Fail；只允许一次冻结的 VJP-only E3 v2；不进入 E4 或
+扩大主张。** 尚不能声称真实 3DGS 或自然场景上的有效性。
 
 ## 2. E0 结果
 
@@ -107,12 +108,23 @@ Monte Carlo 标准差仅约 `3e-6`。因此 v1 不仅没有应用增益，其 ou
   cosine `0.961`。
 
 因此强 recovery bias 与 FD 发散的主要来源是近共面、重叠、不同颜色 splats 的
-hard depth-order swaps。v1 的局部 normal-operator 测量违反了理论中“固定
-visibility/order 的分段光滑区域”前提。但这只是解释为何 measurement invalid，
-不能修复另三个科学失败：所有正式/epsilon runs 仍为 directional ratio `<1.4x`、
-0 matched pairs、negative NBV improvement。
+hard depth-order swaps。v1 的 full score 跨越 sorting boundary，而 diagonal
+Fisher 使用当前 autograd 排序分支。所谓另三个“科学失败”来自两个不同线性对象，
+不能作为原始同一 Jacobian 假设的有效否证；它们仍作为 v1 的正式观测结果保留。
 
-## 6. 决策规则
+## 6. E3 v2 冻结状态
+
+终局 v2 使用同一批 `g_k=J^Tz_k` 同时估计 full mode energy 与 diagonal Fisher，
+不使用 finite-difference derivative。selection/evaluation 各使用 256 个独立
+Rademacher VJPs。正式运行前还必须锁定并通过 estimator convergence、
+projected-overlap order margin 与 noise-free calibration。
+
+- 协议：`docs/e3_v2_vjp_protocol.md`；
+- 配置：`configs/e3_v2_vjp.json`；
+- 唯一输出：`experiments/results/e3_v2_vjp/result.json`；
+- 当前状态：protocol implementation 已完成 CPU unit validation，尚未产生正式结果。
+
+## 7. 决策规则
 
 ### E3 Pass
 
