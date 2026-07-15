@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Large assets and checkpoints never belong in this repository.
+*.ckpt
+*.pth
+*.pt
+*.ply
+*.splat
+data/
+checkpoints/
+
+# Local scratch outputs. Curated JSON/PNG results under experiments/results are tracked.
+work/
+tmp/
+experiments/results/e3_reference/
