@@ -1,0 +1,42 @@
+project: microlocal-observability
+workspace: /home/chatsign/data/data-002/microlocal_observability_workspace
+date_started: 2026-07-15
+source:
+  repository: https://github.com/AlanZhu2006/microlocal-observability
+  preregistration_revision: 23d473410378e8791250a4ce142b328d45b20577
+research_question: >-
+  Does a finite-scale coherent cross-Gaussian mode score preserve renderer
+  information discarded by scalar or diagonal summaries, and does it improve
+  targeted next-best-view selection on the official gsplat CUDA renderer?
+status: environment_validation
+decision: run_controlled_e3_v1
+protocol:
+  config: configs/e3_panel.json
+  frozen: true
+  gates_must_not_move_after_results: true
+  evidence_backend: gsplat
+  smoke_only_backend: reference
+completed:
+  - repository_and_document_audit
+  - source_and_test_audit
+  - local_gpu_discovery
+pending:
+  - unit_and_compile_checks
+  - e0_e2_reproduction
+  - reference_smoke
+  - formal_e3_gsplat_v1
+  - result_audit_and_documentation
+environment_snapshot:
+  gpu: NVIDIA RTX A6000
+  gpu_memory_mib: 49140
+  driver: 595.71.05
+  nvcc: "12.4"
+  python: "3.10.12"
+  torch: 2.7.1+cu126
+  torch_cuda: "12.6"
+  gsplat: 1.5.3
+claim_boundary: >-
+  E0-E2 are controlled falsification evidence only. E3 is controlled synthetic
+  3DGS mechanism evidence only; even an E3 pass does not establish natural-scene
+  or large-scale active-mapping validity.
+
