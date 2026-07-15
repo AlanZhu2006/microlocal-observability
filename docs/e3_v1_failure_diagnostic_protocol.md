@@ -47,6 +47,24 @@ Prediction: if the failure is small-step numerical instability, the larger step
 should improve stability and finite-amplitude bias. Even then, directional-gap,
 matched-pair, and NBV gates remain independent tests and may still fail.
 
+### D3 — renderer-component and depth-order decomposition
+
+Run `scripts/diagnose_e3_components.py` with the frozen scene and mode bank. For
+each base camera, mode, and epsilon in
+`[2.5e-4, 5e-4, 1e-3, 2e-3, 4e-3, 8e-3]`, record separate RGB and weighted-alpha
+finite-difference energies plus the number of camera-depth pair-order flips
+between the plus and minus scenes. Re-render the identical base scene twice to
+test forward determinism.
+
+Predictions:
+
+- depth-sort discontinuity: identical-input renders repeat exactly, RGB energy
+  inflates at smaller epsilon, alpha is materially more stable, and affected
+  views/modes have pair-order flips;
+- floating-point cancellation: RGB and alpha both inflate without an ordering
+  relationship;
+- smooth nonlinearity: energies converge as epsilon decreases.
+
 ## Interpretation rules
 
 1. Do not edit `configs/e3_panel.json` or overwrite its result directory.
