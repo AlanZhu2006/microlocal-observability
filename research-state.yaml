@@ -21,6 +21,10 @@ protocol:
   gates_must_not_move_after_results: true
   evidence_backend: gsplat
   derivative_contract: shared_reverse_mode_vjp_sketches_only
+remote:
+  branch: experiment/e3-v2-vjp-aduaed16623wklx
+  result_revision: f1896fc7c41999f42cdd2a5c33aa6ad9fa80c6bc
+  result_revision_verified_with_ls_remote: true
 completed:
   - repository_and_document_audit
   - source_and_test_audit
@@ -41,8 +45,8 @@ completed:
   - formal_e3_v2_cuda_run
   - independent_e3_v2_result_recomputation
   - terminal_e3_v2_analysis_and_documentation
-pending:
   - remote_branch_push
+pending: []
 environment_snapshot:
   gpu: NVIDIA RTX A6000
   gpu_memory_mib: 49140

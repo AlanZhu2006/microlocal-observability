@@ -149,3 +149,12 @@ then execute the single official gsplat/CUDA E3 v2 result.
 
 Final decision: E3 v1 remains Fail; E3 v2 is Fail; the controlled project closes
 as a terminal No-Go. Do not rerun, tune, enter E4, or train.
+
+## 2026-07-15 — remote synchronization
+
+- Pushed `experiment/e3-v2-vjp-aduaed16623wklx` to the SSH-authenticated GitHub
+  remote.
+- Verified with `git ls-remote` that the remote result revision is
+  `f1896fc7c41999f42cdd2a5c33aa6ad9fa80c6bc`.
+- No pull request was opened automatically; the remote branch is the completed,
+  auditable handoff.
