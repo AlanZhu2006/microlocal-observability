@@ -38,3 +38,11 @@ pass on the official gsplat CUDA backend.
 - A failure is a valid negative result; the frozen thresholds must not be moved
   to manufacture a pass.
 
+## Reproduction evidence
+
+The current environment executes the complete code path: unit tests and source
+compilation pass, and E0-E2 independently reproduce all gates. Minor numerical
+drift from the committed baseline snapshots does not cross a threshold or alter
+any discrete choice relevant to their conclusions. The reference E3 smoke also
+completes end to end, so the remaining uncertainty is specific to official
+gsplat rendering and its measured gates rather than orchestration failure.

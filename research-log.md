@@ -16,3 +16,19 @@
 Next: validate the environment, reproduce tests and E0-E2, execute reference
 smoke, then run the frozen E3 v1 on gsplat and interpret every gate.
 
+## 2026-07-15 — validation and controlled reproduction
+
+- Created an isolated `.venv` using the machine's CUDA packages and upgraded
+  the venv packaging tools so the PEP 660 editable install succeeds.
+- Environment check passed with PyTorch `2.7.1+cu126`, CUDA available on an
+  RTX A6000, and `gsplat==1.5.3`.
+- All six unit tests and `compileall` passed.
+- Re-executed E0, E1, and E2; all preregistered gates passed. The generated
+  JSONs differ from the frozen snapshots only numerically, with no structural
+  or gate changes. The largest meaningful drift was E0 Spearman correlation
+  `0.997425` versus frozen `0.998712`, still above the `0.99` gate.
+- Ran the full E3 orchestration on the reference backend. It completed and
+  correctly remained non-evidence; its NBV gate failed, which is acceptable for
+  a smoke-only backend.
+
+Next: run the unchanged E3 v1 config on the official gsplat CUDA backend.

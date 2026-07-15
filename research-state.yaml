@@ -8,7 +8,7 @@ research_question: >-
   Does a finite-scale coherent cross-Gaussian mode score preserve renderer
   information discarded by scalar or diagonal summaries, and does it improve
   targeted next-best-view selection on the official gsplat CUDA renderer?
-status: environment_validation
+status: formal_e3_execution
 decision: run_controlled_e3_v1
 protocol:
   config: configs/e3_panel.json
@@ -20,10 +20,10 @@ completed:
   - repository_and_document_audit
   - source_and_test_audit
   - local_gpu_discovery
-pending:
   - unit_and_compile_checks
   - e0_e2_reproduction
   - reference_smoke
+pending:
   - formal_e3_gsplat_v1
   - result_audit_and_documentation
 environment_snapshot:
@@ -39,4 +39,3 @@ claim_boundary: >-
   E0-E2 are controlled falsification evidence only. E3 is controlled synthetic
   3DGS mechanism evidence only; even an E3 pass does not establish natural-scene
   or large-scale active-mapping validity.
-
