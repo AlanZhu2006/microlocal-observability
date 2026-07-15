@@ -85,3 +85,20 @@ hard depth-order swaps. These create finite RGB compositing jumps divided by a
 shrinking epsilon; alpha remains almost smooth because opacity accumulation is
 order-commutative. Run a uniform-albedo control before treating this as fully
 isolated.
+
+## 2026-07-15 — D4/D5 causal control and conclusion
+
+- Replaced only per-Gaussian colors by their common mean while preserving all
+  geometry, opacity, cameras, modes, and gsplat settings.
+- At epsilon `1e-3`, aggregate observation energy dropped `620x`; adjacent-step
+  relative difference improved from `0.991` to `0.0728`.
+- At derivative epsilon `1e-3` and true amplitude `0.006`, original-color
+  base+`az_p30` had median estimate ratio `0.235` and cosine `0.511`; uniform
+  color restored them to `0.947` and `0.961`.
+- This isolates hard colored-splat depth-order swaps as the dominant FD and
+  recovery-bias mechanism. It also confirms that v1 violates its fixed-order
+  smoothness assumption.
+
+Final decision: E3 v1 remains Fail, and the project closes as a controlled
+No-Go. Do not enter E4, train a large model, or make paper-level 3DGS/NBV claims.
+Any restart must be a separately preregistered E3 v2.

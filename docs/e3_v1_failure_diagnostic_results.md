@@ -88,3 +88,40 @@ small order swaps create finite color jumps that are divided by epsilon. The
 pair-flip counter includes non-overlapping pairs, so its correlation is
 diagnostic rather than an exact causal attribution. A uniform-albedo control is
 needed to isolate color-order jumps more directly.
+
+## D4 — uniform-color order control
+
+The control changes only per-Gaussian colors to their common mean; geometry,
+opacity, cameras, modes, and gsplat settings stay fixed. At epsilon `1e-3`,
+aggregate observation energy falls from `4,747,774` to `7,658`, a `620x`
+reduction. Original-color adjacent-step relative difference is `0.991` for
+`1e-3` versus `5e-4`; uniform color reduces it to `0.0728`, below the v1
+stability threshold. From epsilon `1e-3` through `8e-3`, uniform-color adjacent
+differences remain `1.6-2.0%`.
+
+This directly removes the instability while retaining the same projected
+geometry and depth-order changes. It confirms that differently colored splats
+crossing the hard compositing order, rather than stochastic execution or alpha
+geometry alone, dominate the v1 finite difference.
+
+## D5 — finite-amplitude linearity
+
+At the v1 derivative epsilon `1e-3` and true amplitude `0.006`:
+
+| Scene / camera set | Median `ahat/a` | Mean absolute relative bias | Median cosine | Median orthogonal residual |
+|---|---:|---:|---:|---:|
+| original / base | `0.247` | `0.745` | `0.505` | `0.856` |
+| original / base+`az_p30` | `0.235` | `0.753` | `0.511` | `0.856` |
+| original / base+`az_p50` | `0.239` | `0.748` | `0.515` | `0.855` |
+| uniform / base | `0.930` | `0.062` | `0.944` | `0.327` |
+| uniform / base+`az_p30` | `0.947` | `0.040` | `0.961` | `0.235` |
+| uniform / base+`az_p50` | `0.965` | `0.029` | `0.964` | `0.260` |
+
+The original-color decoder is not merely noisy: its derivative points poorly
+toward the finite-amplitude secant and underestimates by roughly 75 percent.
+Uniform color largely restores both calibration and alignment. With uniform
+color and base cameras, derivative epsilon `4e-3` gives median `ahat/a=0.989`
+and mean absolute relative bias `1.13%` at amplitude `0.006`.
+
+These controls explain v1's recovery failure but remain exploratory. They do not
+evaluate a preregistered uniform-color E3 and cannot establish H1/H2.

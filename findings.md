@@ -88,3 +88,18 @@ The most likely mechanism is hard sorting of nearly coplanar, overlapping,
 differently colored Gaussians: opacity accumulation is almost invariant to order,
 whereas RGB over-compositing jumps when two contributors swap. This means v1
 violates its own theoretical fixed-visibility/local-smoothness qualification.
+
+## Final synthesis
+
+The uniform-color causal control removes roughly `620x` of observation energy at
+the v1 epsilon and restores finite-difference stability. It also changes the
+v1-scale finite-amplitude estimate from about one quarter of truth to within
+roughly 3-6 percent across the relevant camera sets. Thus the numerical failure
+is understood: hard depth sorting of overlapping colored splats contaminates the
+would-be local renderer derivative.
+
+Understanding the artifact does not support H1/H2. The frozen E3 has no matched
+pairs, insufficient directional separation, and no NBV gain. The project should
+therefore conclude at E3 v1 as No-Go. E0-E2 remain valid controlled examples of
+diagonal information loss, but the proposed representation has not crossed the
+real-3DGS evidence boundary.
