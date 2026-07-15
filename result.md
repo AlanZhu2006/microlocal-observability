@@ -88,6 +88,30 @@ Monte Carlo 标准差仅约 `3e-6`。因此 v1 不仅没有应用增益，其 ou
 非线性或不稳定导数区间；后续只能用独立 diagnostic config 解释原因，不能覆盖
 本结果或移动 v1 gates。
 
+### 5.1 失败根因诊断
+
+正式结果提交后，以独立 config/output 做了 D0-D5 exploratory diagnostics：
+
+- unchanged repeat 完整复现 gates、full-mode metrics、recovery 和 selections；
+- first-mode energy 随 epsilon 从 `2e-3` 缩小到 `2.5e-4`，由 `1.50e5`
+  发散到 `4.90e6`；
+- 相同输入渲染逐 bit 一致；不稳定不是随机性；
+- 原色 panel 的 aggregate RGB FD energy 在 `2.5e-4` 为 `4.786e7`，加权
+  alpha energy 仅 `648`；depth-order flips 与 log RGB energy 的固定-epsilon
+  相关为 `0.79-0.97`；
+- 将所有 Gaussian 改为同一颜色后，`epsilon=1e-3` 的 observation energy
+  降低 `620x`，`epsilon=1e-3` vs `5e-4` 的相对差由 `0.991` 降到
+  `0.0728`；
+- 在 v1 的 `epsilon=1e-3`、真值 `0.006`、base+`az_p30` 条件下，原色场景
+  median `ahat/a=0.235`、cosine `0.511`；同色控制恢复到 `0.947`、
+  cosine `0.961`。
+
+因此强 recovery bias 与 FD 发散的主要来源是近共面、重叠、不同颜色 splats 的
+hard depth-order swaps。v1 的局部 normal-operator 测量违反了理论中“固定
+visibility/order 的分段光滑区域”前提。但这只是解释为何 measurement invalid，
+不能修复另三个科学失败：所有正式/epsilon runs 仍为 directional ratio `<1.4x`、
+0 matched pairs、negative NBV improvement。
+
 ## 6. 决策规则
 
 ### E3 Pass

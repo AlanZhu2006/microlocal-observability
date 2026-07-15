@@ -2,7 +2,9 @@
 
 把 neural scene reconstruction 的不确定性从“每个点或 Gaussian 的一个标量”重新定义为“渲染算子对局部相干几何模式的可观测性”。
 
-当前状态：**E0-E2 已通过；E3 真实 3DGS/CUDA 实验待远端运行；在 E3 前不训练大模型。**
+当前状态：**E0-E2 已通过；官方 gsplat/CUDA E3 v1 已完成并判定 Fail；不进入 E4，
+不训练大模型。** 完整结论与根因见
+[`to_human/E3_V1_FINAL_REPORT.md`](to_human/E3_V1_FINAL_REPORT.md)。
 
 ## 核心定义
 
@@ -40,11 +42,14 @@ H_{\mathcal C}=J_{\mathcal C}^{\top}\Sigma_n^{-1}J_{\mathcal C}.
 | E0 | limited-angle Fourier slice | 对角 Fisher 完全相同，mode observability 相差约九个数量级 | Pass |
 | E1 | 非线性 alpha compositing | Jacobian 检查误差 `1.09e-7`；recoverability `0.826` vs `2.1e-6` | Pass |
 | E2 | Bayes' Rays 式坐标形变 | 导数误差 `7.18e-8`；mode-aware target gain `0.117` vs scalar `0.00118` | Pass |
-| E3 | 官方 `gsplat` CUDA rasterizer | 跨 Gaussian 3D corrugation、NBV 与有限振幅恢复 | Pending |
+| E3 v1 | 官方 `gsplat` CUDA rasterizer | 2/6 gates；方向比 `1.277x`；0 matched pairs；NBV `-0.594%` | Fail |
 
 E0-E2 结果文件在 `experiments/results/baseline/`。它们只证明受控反例存在，不证明真实 3DGS 场景有效。
+E3 v1 原始结果位于 `experiments/results/e3_gsplat/`；诊断表明近共面、不同颜色
+Gaussian 的硬深度换序污染了 RGB 有限差分，但移除该污染也不能追溯性地把 v1
+改成通过。
 
-## 远端快速开始
+## E3 复现
 
 完整步骤见 `docs/remote_gpu_runbook.md`。最短流程如下：
 
@@ -119,4 +124,6 @@ E3 使用同一个 20x20 Gaussian panel、相近 coverage 的候选视角，以�
 
 > We replace pointwise or per-primitive uncertainty with a finite-scale phase-space symbol of the rendering normal operator, preserving coherent cross-primitive null modes without forming the full Hessian.
 
-它不是“新 Fisher information”，也不是“第一次研究 NeRF null space”。真正要验证的是：这个 symbol 是否是 full Hessian 与 scalar uncertainty 之间一个更有效的最小结构化表示。
+它不是“新 Fisher information”，也不是“第一次研究 NeRF null space”。这句话
+现在只能作为待验证的研究假设；E3 v1 没有提供真实 3DGS 支持，不能作为已证实的
+论文结论。

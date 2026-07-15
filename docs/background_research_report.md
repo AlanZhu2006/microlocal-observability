@@ -323,3 +323,21 @@ f=f_{\mathrm{visible}}+f_{\mathrm{prior}}.
 在 E3 通过前，不建立大仓库、不训练大模型、不写泛化到所有 3D uncertainty 的宏大叙事。下一步只验证一个命题：
 
 > 同一空间位置和相近 scalar uncertainty 下，真实 3D renderer 是否存在方向相关的跨 Gaussian 可恢复模式，并且该 symbol 能指导更好的补拍视角。
+
+## 11. 2026-07-15 post-E3 addendum
+
+本报告原先的 **Go for controlled E3** 已执行完毕，结果为 **E3 v1 Fail**，因此该
+历史决策被下面结论取代：
+
+- 官方 `gsplat==1.5.3`、RTX A6000 正式运行只通过 2/6 gates；
+- directional ratio `1.277x`、matched pair 0、mode-aware NBV 比最佳 scalar
+  差 `0.594%`；
+- finite difference 还受近共面彩色 Gaussians 的 hard depth-order swaps 污染；
+- uniform-color control 能消除大部分数值发散并恢复 amplitude calibration，证明
+  v1 measurement design 不满足 fixed-order 局部光滑假设；
+- 诊断不能追溯性地改变 v1，且没有提供 NBV/matched-pair 正结果。
+
+最终决策：**No-Go for E4, large-model training, or paper-level 3DGS claims.**
+数学问题定义和 E0-E2 受控反例保留，但真实 3DGS 主张仍未验证。若未来重启，必须
+另行预注册 E3 v2，并先加入 overlapping-order stability 与 noise-free decoder
+calibration gates。
