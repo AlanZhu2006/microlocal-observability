@@ -10,7 +10,8 @@ workspace：`/home/chatsign/data/data-002/microlocal_observability_workspace`
 > 但其 full score 是包含 sorting-order jump 的 finite-difference secant，diagonal
 > Fisher 是当前排序分支上的 autograd VJP。两者不是同一个 Jacobian，因此
 > `0 matched pairs` 与 NBV failure 不能作为原始 same-Jacobian 假设的有效否证。
-> 唯一获准的终局检验是另行预注册的 VJP-only E3 v2；仍不进入 E4 或训练。
+> 唯一获准的终局检验 VJP-only E3 v2 后续已完成并正式 Fail；最终结论见
+> `to_human/E3_V2_FINAL_REPORT.md`。仍不进入 E4 或训练。
 
 以下正文保留 v1 收题时的原始报告语境；与补记冲突的理论解释以补记为准，原始
 数值、gates 和 Fail 决策不变。

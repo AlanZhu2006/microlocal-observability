@@ -337,7 +337,13 @@ f=f_{\mathrm{visible}}+f_{\mathrm{prior}}.
   v1 measurement design 不满足 fixed-order 局部光滑假设；
 - 诊断不能追溯性地改变 v1，且没有提供 NBV/matched-pair 正结果。
 
-最终决策：**No-Go for E4, large-model training, or paper-level 3DGS claims.**
-数学问题定义和 E0-E2 受控反例保留，但真实 3DGS 主张仍未验证。若未来重启，必须
-另行预注册 E3 v2，并先加入 overlapping-order stability 与 noise-free decoder
-calibration gates。
+独立审计随后确认 v1 的 full secant 与 diagonal VJP 不属于同一 Jacobian，因此
+只允许一次预注册 VJP-only v2。该终局实验现已完成：estimator convergence 通过，
+但 directional ratio 只有 `1.7638x`、matched pairs 仍为 0；同时 12/12 modes
+因 exact overlap-order ties 失败，noise-free calibration median absolute relative
+bias 为 `262.16`、median cosine 为 `0.0250`。nominal `+22.81%` NBV gate 因
+calibration invalid 不构成恢复证据。
+
+最终决策：**E3 v1 Fail；E3 v2 Fail；No-Go for E4, large-model training, or
+paper-level 3DGS claims.** 数学问题定义和 E0-E2 受控反例保留，但真实 3DGS 主张
+未验证，且终局协议禁止第三次 rescue experiment。

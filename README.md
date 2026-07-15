@@ -2,10 +2,10 @@
 
 把 neural scene reconstruction 的不确定性从“每个点或 Gaussian 的一个标量”重新定义为“渲染算子对局部相干几何模式的可观测性”。
 
-当前状态：**E0-E2 已通过；官方 gsplat/CUDA E3 v1 永久记为 Fail；一次终局、
-预注册的 VJP-only E3 v2 正在执行。** v2 之前和之后都不进入 E4、不训练大模型。
-v1 完整结果见 [`to_human/E3_V1_FINAL_REPORT.md`](to_human/E3_V1_FINAL_REPORT.md)，
-v2 冻结协议见 [`docs/e3_v2_vjp_protocol.md`](docs/e3_v2_vjp_protocol.md)。
+当前状态：**E0-E2 已通过；官方 gsplat/CUDA E3 v1 与终局 VJP-only E3 v2 均为
+Fail；controlled project 已收题。** 不重跑 v2，不进入 E4，不训练大模型。v1
+完整结果见 [`to_human/E3_V1_FINAL_REPORT.md`](to_human/E3_V1_FINAL_REPORT.md)，
+终局结论见 [`to_human/E3_V2_FINAL_REPORT.md`](to_human/E3_V2_FINAL_REPORT.md)。
 
 ## 核心定义
 
@@ -44,7 +44,7 @@ H_{\mathcal C}=J_{\mathcal C}^{\top}\Sigma_n^{-1}J_{\mathcal C}.
 | E1 | 非线性 alpha compositing | Jacobian 检查误差 `1.09e-7`；recoverability `0.826` vs `2.1e-6` | Pass |
 | E2 | Bayes' Rays 式坐标形变 | 导数误差 `7.18e-8`；mode-aware target gain `0.117` vs scalar `0.00118` | Pass |
 | E3 v1 | 官方 `gsplat` CUDA rasterizer | 2/6 gates；方向比 `1.277x`；0 matched pairs；NBV `-0.594%` | Fail |
-| E3 v2 | 同一 `gsplat` scene、共享 VJP sketches | full/diagonal 同一 Jacobian；双独立 256-probe banks | Preregistered |
+| E3 v2 | 同一 `gsplat` scene、共享 VJP sketches | estimator 收敛；方向比 `1.764x`；0 pairs；calibration Fail | Fail |
 
 E0-E2 结果文件在 `experiments/results/baseline/`。它们只证明受控反例存在，不证明真实 3DGS 场景有效。
 E3 v1 原始结果位于 `experiments/results/e3_gsplat/`；诊断表明近共面、不同颜色
@@ -72,8 +72,7 @@ python -m pip install -e . --no-deps
 python scripts/check_environment.py
 bash scripts/run_e3.sh
 
-# 终局 E3 v2 只允许从冻结、干净的 protocol commit 运行一次
-bash scripts/run_e3_v2.sh
+# E3 v2 已正式完成；结果分支中脚本会拒绝覆盖已有结果
 ```
 
 主结果写入：
@@ -100,7 +99,7 @@ E3 v1 的有限差分实现已封存。E3 v2 对每个 image-space Rademacher pr
 energy 和 Fisher trace。selection bank 选视角，独立 evaluation bank 计算 held-out
 有限振幅 calibration 与 noisy amplitude RMSE。
 
-只有同时满足以下条件才算 E3 v2 Pass：
+E3 v2 原预注册要求同时满足：
 
 - renderer 非空，VJP estimator 收敛，overlap-aware order margin 和 noise-free
   calibration 均有效；
@@ -110,7 +109,9 @@ energy 和 Fisher trace。selection bank 选视角，独立 evaluation bank 计�
 - mode-aware NBV 的平均 RMSE 比最佳 scalar baseline 至少降低 `10%`。
 
 v2 不提供 reference evidence path；只有官方 `gsplat==1.5.3` CUDA backend 的单次
-冻结结果计入 E3 v2。
+冻结结果计入 E3 v2。正式结果为 5/9 gates：estimator convergence、coverage、
+selector diversity 和 nominal NBV 通过，但 order margin、noise-free calibration、
+directional ratio 与 matched pair 失败。NBV 数值因 calibration invalid 不可主张。
 
 ## 仓库结构
 
@@ -139,5 +140,6 @@ v2 不提供 reference evidence path；只有官方 `gsplat==1.5.3` CUDA backend
 > We replace pointwise or per-primitive uncertainty with a finite-scale phase-space symbol of the rendering normal operator, preserving coherent cross-primitive null modes without forming the full Hessian.
 
 它不是“新 Fisher information”，也不是“第一次研究 NeRF null space”。这句话
-现在只能作为待验证的研究假设；E3 v1 没有提供有效的同一 Jacobian 3DGS 检验，
-终局证据以预注册 E3 v2 为准。
+终局 E3 v2 没有给出预注册的 same-Jacobian matched representation gap，有限 residual
+也不满足 calibration 前提。这句话仍可作为一般数学动机，但不能作为本项目已经
+验证的 3DGS/NBV 结论。

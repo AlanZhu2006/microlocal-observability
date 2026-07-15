@@ -73,13 +73,24 @@ R(\sigma,c)(r)=\int T(t)\sigma(r(t))c(r(t),d)\,dt.
 
 ### Mode score
 
-E3 用中心差分近似 JVP：
+历史 E3 v1 用中心差分近似 JVP：
 
 \[
 J\psi\approx\frac{R(\theta+\epsilon\psi)-R(\theta-\epsilon\psi)}{2\epsilon}.
 \]
 
-优点是只依赖 renderer forward，避免 custom CUDA forward-mode 支持问题。缺点是必须做 epsilon stability test。
+优点是只依赖 renderer forward，避免 custom CUDA forward-mode 支持问题；但 v1
+实际跨越 hard sorting boundaries，产生不收敛的 RGB secant energy。
+
+终局 E3 v2 改为对 image-space Rademacher probe 做 reverse-mode VJP：
+
+\[
+g_k=J^Tz_k,
+\qquad
+\widehat{\|J\psi\|^2}=\frac1K\sum_k(g_k^T\psi)^2.
+\]
+
+它不形成 Jacobian、不需要 forward-mode JVP，一次 backward 同时计算全部 modes。
 
 ### Diagonal Fisher
 
@@ -90,7 +101,16 @@ z_i\in\{-1,+1\},\quad g=J^Tz,
 \quad \mathbb E[g_i^2]=(J^TJ)_{ii}.
 \]
 
-它需要 renderer backward，但不需要 Hessian，也不形成 Jacobian。
+v2 的 diagonal 不再由另一套 measurement 单独生成，而是直接复用 full score 的
+同一批 `g_k`：
+
+\[
+\widehat{\operatorname{diag}(J^TJ)}=\frac1K\sum_k g_k\odot g_k.
+\]
+
+这样 full 与 diagonal 确实查询同一个 camera、sorting branch、seed 和 Jacobian。
+两批独立 256-probe banks 的 convergence 全部通过，但 frozen mode bank 的 full
+energy range 只有 `1.7638x`、matched pairs 为 0。
 
 ## 7. 理论风险
 

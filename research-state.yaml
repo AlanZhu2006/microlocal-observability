@@ -8,8 +8,8 @@ research_question: >-
   Does a finite-scale coherent cross-Gaussian mode score preserve renderer
   information discarded by scalar or diagonal summaries, and does it improve
   targeted next-best-view selection on the official gsplat CUDA renderer?
-status: active_terminal_e3_v2
-decision: one_preregistered_vjp_only_e3_v2_then_stop_before_e4_or_training
+status: concluded_terminal_no_go
+decision: e3_v1_fail_e3_v2_fail_stop_without_e4_or_training
 protocol:
   e3_v1_config: configs/e3_panel.json
   e3_v1_result: experiments/results/e3_gsplat/result.json
@@ -37,10 +37,11 @@ completed:
   - independent_e3_v1_methodology_audit
   - preregistration_sha_correction
   - shared_vjp_estimator_unit_validation
-pending:
   - commit_frozen_e3_v2_protocol
   - formal_e3_v2_cuda_run
+  - independent_e3_v2_result_recomputation
   - terminal_e3_v2_analysis_and_documentation
+pending:
   - remote_branch_push
 environment_snapshot:
   gpu: NVIDIA RTX A6000
@@ -54,6 +55,8 @@ environment_snapshot:
 claim_boundary: >-
   E0-E2 are controlled falsification evidence only. E3 is controlled synthetic
   3DGS mechanism evidence only. E3 v1 formally failed its measurement contract
-  because full and diagonal scores did not use the same Jacobian. Even an E3 v2
-  pass does not establish natural-scene or large-scale active-mapping validity,
-  and this terminal protocol does not authorize E4 or training.
+  because full and diagonal scores did not use the same Jacobian. E3 v2 corrected
+  that mismatch but found a converged 1.7638x directional ratio, zero matched
+  pairs, exact overlap-order ties, and catastrophic finite-residual calibration.
+  Its nominal NBV gain is not admissible evidence. No natural-scene, large-scale
+  active-mapping, E4, or training claim is authorized.

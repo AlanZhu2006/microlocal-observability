@@ -21,11 +21,15 @@ pass on the official gsplat CUDA backend.
 
 ## Implementation model
 
-- Full mode energy uses a centered finite-difference JVP and checks step-size
-  stability.
-- Diagonal Fisher uses image-space Rademacher probes and renderer VJPs.
+- E3 v1 full mode energy used a centered finite-difference secant, while its
+  diagonal Fisher used image-space Rademacher VJPs. This mismatch invalidated
+  the intended same-Jacobian comparison.
+- Terminal E3 v2 uses each `g_k=J^Tz_k` simultaneously for full, diagonal, and
+  trace statistics. Independent 256-probe banks separate selection and held-out
+  evaluation.
 - Mode-aware, diagonal, total-Fisher, coverage, and parallax selectors choose
-  candidate views; selected views are evaluated by noisy amplitude recovery.
+  candidate views; finite residuals must first pass overlap-order margin and
+  noise-free calibration.
 - A matched pair is evidence of the representation gap only when diagonal mode
   scores differ by at most 5 percent while full energies differ by at least 2x.
 
@@ -90,6 +94,21 @@ differently colored Gaussians: opacity accumulation is almost invariant to order
 whereas RGB over-compositing jumps when two contributors swap. This means v1
 violates its own theoretical fixed-visibility/local-smoothness qualification.
 
+## E3 v2 terminal result
+
+The frozen VJP-only run starts clean from protocol revision `eaba4d4`. Its
+estimator passes all convergence checks: 128-to-256 p95 change `0.1431`, p95
+relative standard error `0.0973`, independent-bank median difference `0.0217`,
+and target-view agreement `11/12`. The corrected same-Jacobian base energy range
+is only `1.7638x`, and no matched pair reaches the required 2x full ratio.
+
+Every mode has slightly more than one percent exact zero margins among
+projected-overlap pair instances. The prescribed calibration amplitude therefore
+hits `1e-6`, yet the median absolute relative bias is `262.16` and median
+derivative/secant cosine is `0.0250`. The nominal 22.81 percent held-out NBV gate
+and three-way view diversity are recorded but cannot be treated as recovery
+evidence because the finite observation does not follow the local branch.
+
 ## Final synthesis
 
 The uniform-color causal control removes roughly `620x` of observation energy at
@@ -101,9 +120,10 @@ would-be local renderer derivative.
 
 Understanding the artifact does not support H1/H2, but it also prevents v1 from
 falsifying them. The full score included hard-order secant jumps whereas the
-diagonal score came from the current branch's Jacobian. The terminal E3 v2 now
-uses the identical VJP gradient sketches for both quantities, separates
-selection from held-out evaluation, and adds convergence, projected-overlap
-order-margin, and calibration gates. E0-E2 remain controlled examples only;
-the proposed representation has not crossed the real-3DGS evidence boundary
-unless the frozen v2 does so.
+diagonal score came from the current branch's Jacobian. The terminal E3 v2 used
+the identical VJP gradient sketches for both quantities, separated selection
+from held-out evaluation, and enforced convergence, projected-overlap
+order-margin, and calibration gates. It failed both the robust measurement
+prerequisites and the preregistered H1 gap. E0-E2 remain controlled examples
+only; the proposed representation has not crossed the real-3DGS evidence
+boundary. The controlled project is a terminal No-Go.

@@ -125,3 +125,27 @@ Any restart must be a separately preregistered E3 v2.
 
 Next: commit the complete frozen protocol from a clean, fully tested tree; only
 then execute the single official gsplat/CUDA E3 v2 result.
+
+## 2026-07-15 — formal E3 v2 and terminal decision
+
+- Committed the complete VJP-only protocol before results at clean revision
+  `eaba4d419bbd2b4323ae4fbe9d119a4f74e4f59a`; config SHA-256 is
+  `a9f45e964e5ddf4f9f9dd4b8cf701a14ba18fac98cbab276b63b84eb5971f1f2`.
+- Ran the single frozen official-gsplat/CUDA result on the RTX A6000. Five of
+  nine gates pass; formal status is `fail_measurement_contract`.
+- The shared-VJP estimator is converged: prefix p95 difference `0.1431`, p95
+  RSE `0.0973`, bank median difference `0.0217`, and view agreement `11/12`.
+- The corrected H1 test has directional ratio `1.7638x` and zero matched pairs.
+  Its closest equal-diagonal pair reaches only `1.6647x` full separation.
+- Every mode has `1.05%-1.08%` exact zero-margin overlap pairs. At the frozen
+  lower calibration amplitude `1e-6`, median absolute relative bias is `262.16`
+  and median derivative/secant cosine is `0.0250`.
+- Mode-aware selection uses three views and records a nominal `+22.81%`
+  normalized-RMSE gate, but calibration failure makes this inadmissible as
+  finite recovery or NBV evidence.
+- Independently recomputed all gates, selections, matched pairs, calibration
+  summaries, and comparison metrics from the raw JSON; recomputation passed.
+  All nine previews are byte-identical to v1.
+
+Final decision: E3 v1 remains Fail; E3 v2 is Fail; the controlled project closes
+as a terminal No-Go. Do not rerun, tune, enter E4, or train.

@@ -207,3 +207,6 @@ noise-free calibration 和 selector diversity gates。
 完整公式、阈值、终局解释和唯一输出路径见
 `docs/e3_v2_vjp_protocol.md`。v2 后不允许通过换 scene、颜色、相机、阈值或
 amplitude 搜索继续迭代，也不自动进入 E4。
+
+历史结果更新：终局 v2 已从冻结 protocol revision `eaba4d4` 一次运行完成，正式
+状态为 `fail_measurement_contract`；结果与终止解释见 `docs/e3_v2_results.md`。

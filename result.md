@@ -10,10 +10,10 @@
 | E1 | Pass | 否 | 否 | 非线性 alpha renderer 中仍成立 |
 | E2 | Pass | 否 | 否 | coordinate deformation coherent modes 中仍成立 |
 | E3 v1 | Fail | 是 | 否 | 受控 synthetic 3DGS 未通过四项 gate；保留负结果并进入数值诊断 |
-| E3 v2 | Preregistered | 待运行 | 否 | 共享 VJP sketches 的终局同一 Jacobian 检验 |
+| E3 v2 | Fail | 是 | 否 | estimator 收敛，但 order/calibration 与 H1 matched-pair gates 失败 |
 
-当前决策：**E3 v1 永久 Fail；只允许一次冻结的 VJP-only E3 v2；不进入 E4 或
-扩大主张。** 尚不能声称真实 3DGS 或自然场景上的有效性。
+当前决策：**E3 v1 Fail；E3 v2 Fail；controlled project 终局 No-Go。** 不重跑、
+不进入 E4、不训练，也不能声称真实 3DGS 或自然场景上的有效性。
 
 ## 2. E0 结果
 
@@ -112,28 +112,33 @@ hard depth-order swaps。v1 的 full score 跨越 sorting boundary，而 diagona
 Fisher 使用当前 autograd 排序分支。所谓另三个“科学失败”来自两个不同线性对象，
 不能作为原始同一 Jacobian 假设的有效否证；它们仍作为 v1 的正式观测结果保留。
 
-## 6. E3 v2 冻结状态
+## 6. E3 v2 正式结果
 
 终局 v2 使用同一批 `g_k=J^Tz_k` 同时估计 full mode energy 与 diagonal Fisher，
 不使用 finite-difference derivative。selection/evaluation 各使用 256 个独立
-Rademacher VJPs。正式运行前还必须锁定并通过 estimator convergence、
-projected-overlap order margin 与 noise-free calibration。
+Rademacher VJPs。它从 clean protocol revision `eaba4d4` 一次正式完成，结果为
+**Fail (`fail_measurement_contract`)；5/9 gates 通过。**
 
 - 协议：`docs/e3_v2_vjp_protocol.md`；
 - 配置：`configs/e3_v2_vjp.json`；
-- 唯一输出：`experiments/results/e3_v2_vjp/result.json`；
-- 当前状态：protocol implementation 已完成 CPU unit validation，尚未产生正式结果。
+- raw result：`experiments/results/e3_v2_vjp/result.json`；
+- 详细结果：`docs/e3_v2_results.md`；
+- config SHA：`a9f45e964e5ddf4f9f9dd4b8cf701a14ba18fac98cbab276b63b84eb5971f1f2`；
+- estimator convergence：prefix p95 `0.1431`、RSE p95 `0.0973`、bank median
+  difference `0.0217`、view agreement `11/12`，全部通过；
+- same-Jacobian base directional ratio：`1.763803x`，低于 `2x`；
+- matched pair：`0`；最接近的一对 diagonal difference `0.4388%`，full ratio
+  只有 `1.664725x`；
+- order margin：每个 mode 有 `1.05%-1.08%` overlap pairs 为 exact zero margin，
+  valid modes `0/12`；
+- calibration：median absolute relative bias `262.1597`，p90 `594.7066`，median
+  cosine `0.02504`；
+- mode-aware 使用 3 个不同 views，nominal normalized-RMSE improvement
+  `+22.808%`，但 calibration invalid，因此不能作为恢复/NBV 证据。
 
 ## 7. 决策规则
 
-### E3 Pass
-
-六个预注册 gates 全部通过，并且 preview/数值检查没有 renderer convention、alpha saturation 或 CUDA nondeterminism 异常。下一步才允许做 E4：公开 3DGS checkpoint、两个场景、两个 camera arcs、两个 probe scales。
-
-### E3 Mixed
-
-matched pair 成立但 NBV 不优于 parallax，说明 representation 可能有理论信息却缺少应用增益。此时只考虑理论/诊断型论文，不扩成 active mapping 系统。
-
-### E3 Fail
-
-找不到 equal-diagonal/full-energy-gap pair，或 mode-aware 不优于最佳 scalar baseline。保留负结果并收题，不通过改阈值把它修成 Pass。
+v2 的 estimator gate 通过，排除了 probe 数量不足或随机 ranking 作为 H1 失败解释。
+但 order/calibration prerequisites 失败，所以 nominal H2 pass 不可解释；同时正确的
+same-Jacobian H1 仍为 `<2x`、0 matched pairs。按冻结 terminal rule：保留全部负
+结果并收题，不通过改阈值、打破 ties、换 observation 或换 scene 制造第三次机会。
