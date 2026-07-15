@@ -40,6 +40,6 @@ Pointwise confidence 会说两者同样可靠；mode observability 会指出第�
 > 至少在固定 visibility 的局部线性区域，有限尺度跨 primitive perturbation 的 image sensitivity 比 per-point/per-primitive marginal 更接近实际可恢复性。
 
 E3 v1 与终局 same-Jacobian VJP-only v2 已完成。v2 的 estimator 收敛，但没有
-达到预注册 matched representation gap，且 exact sorting ties 使有限 residual
-calibration 失效。因此这个最小假设没有获得官方 gsplat panel 的稳健支持，问题
-定义不继续扩大到 E4 或训练。
+达到预注册的 `>=2x` matched representation gap；它保留了中等 cross-term
+structure，但 exact sorting ties 使有限 residual calibration 失效。因此这个最小
+假设没有获得官方 gsplat panel 的稳健应用支持，问题定义不继续扩大到 E4 或训练。

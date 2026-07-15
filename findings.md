@@ -30,8 +30,10 @@ pass on the official gsplat CUDA backend.
 - Mode-aware, diagonal, total-Fisher, coverage, and parallax selectors choose
   candidate views; finite residuals must first pass overlap-order margin and
   noise-free calibration.
-- A matched pair is evidence of the representation gap only when diagonal mode
-  scores differ by at most 5 percent while full energies differ by at least 2x.
+- A matched pair is the preregistered **large-effect** evidence only when
+  diagonal mode scores differ by at most 5 percent while full energies differ
+  by at least 2x. Smaller same-Jacobian separations may be real, but cannot pass
+  that formal gate.
 
 ## Claim limits
 
@@ -102,6 +104,13 @@ relative standard error `0.0973`, independent-bank median difference `0.0217`,
 and target-view agreement `11/12`. The corrected same-Jacobian base energy range
 is only `1.7638x`, and no matched pair reaches the required 2x full ratio.
 
+The strongest full-separation pair inside the equal-diagonal gate differs by
+only `0.4388%` in diagonal Fisher but by `66.47%` in full energy (`1.664725x`).
+Individual full/diagonal ratios span `1.3430x-2.3075x`. Estimator convergence
+makes this credible moderate cross-Gaussian structure; the formal failure means
+that it did not reach the preregistered large effect, not that mode information
+is absent.
+
 Every mode has slightly more than one percent exact zero margins among
 projected-overlap pair instances. The prescribed calibration amplitude therefore
 hits `1e-6`, yet the median absolute relative bias is `262.16` and median
@@ -124,6 +133,9 @@ diagonal score came from the current branch's Jacobian. The terminal E3 v2 used
 the identical VJP gradient sketches for both quantities, separated selection
 from held-out evaluation, and enforced convergence, projected-overlap
 order-margin, and calibration gates. It failed both the robust measurement
-prerequisites and the preregistered H1 gap. E0-E2 remain controlled examples
-only; the proposed representation has not crossed the real-3DGS evidence
-boundary. The controlled project is a terminal No-Go.
+prerequisites and the preregistered large-effect H1 gate while preserving a
+moderate same-Jacobian gap. Near hard sorting boundaries, the deeper failure is
+that even the richer full single-branch Fisher does not predict finite-scene
+evidence. E0-E2 remain controlled examples only; the proposed representation
+has not crossed the real-3DGS application-evidence boundary. The controlled
+project is a terminal No-Go.

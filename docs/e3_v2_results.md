@@ -8,11 +8,14 @@ E3 v2 is a preregistered **Fail (`fail_measurement_contract`)**. Five of nine
 gates pass. The run is terminal: E3 v1 remains Fail, and no E4, checkpoint,
 training, threshold change, scene redesign, or second v2 run is authorized.
 
-The result has two distinct parts:
+The result has three distinct parts:
 
 1. the shared-VJP estimator is stable, and its same-Jacobian H1 test finds only
-   a `1.763803x` base energy range and zero matched pairs;
-2. the original panel lies on exact sorting boundaries, so its local autograd
+   a `1.763803x` base energy range and zero preregistered `>=2x` matched pairs;
+2. cross-Gaussian terms are nevertheless measurable: the closest-to-passing H1
+   pair differs by `66.47%` in full energy, and individual full/diagonal ratios
+   span `1.3430x-2.3075x`;
+3. the original panel lies on exact sorting boundaries, so its local autograd
    branch does not calibrate to finite rendered residuals even at amplitude
    `1e-6`. The nominal NBV gain is therefore not valid recovery evidence.
 
@@ -72,7 +75,7 @@ gradient row and both quadratic estimators.
 Thus the same-Jacobian result is not explained by an eight-sample Hutchinson
 estimate, unstable candidate ranking, or selection-bank overfitting.
 
-## H1: no preregistered representation gap
+## H1: credible moderate gap, below the preregistered large-effect gate
 
 Across the twelve modes, pooled base full energies range from `604.402` to
 `1066.046`, a ratio of `1.763803x`, below the frozen `2x` gate. Therefore no
@@ -85,13 +88,19 @@ The closest H1-like pair is:
 - diagonal relative difference: `0.4388%`, well inside the `5%` match gate;
 - full-energy ratio: `1.664725x`, below the required `2x`.
 
+Because the shared estimator converges across independent banks, this `66.47%`
+full-energy separation is credible same-Jacobian structure rather than probe
+noise. It is a moderate representation gap, but it is not the preregistered
+large effect and must remain a formal H1 Fail.
+
 The pair with the largest full ratio reaches `1.763803x`, but its diagonal
 difference is `16.13%`. Matched-pair count is therefore exactly zero under the
 correct same-Jacobian estimator.
 
 Full/diagonal ratios for individual modes range from `1.3430x` to `2.3075x`.
-Cross terms are numerically present, but the frozen mode bank does not organize
-them into the preregistered equal-diagonal/large-full-gap representation.
+Cross terms are therefore numerically and reproducibly present. The frozen mode
+bank does not organize them into the preregistered equal-diagonal `>=2x`
+representation, and this result does not establish robust application value.
 
 ## Sorting margin: the base point is on a boundary
 
@@ -178,13 +187,32 @@ E3 v2 fixes the methodological defect identified in v1: full and diagonal now
 come from the same converged Jacobian estimator. Under that corrected contract,
 the frozen scene/mode/camera construction still produces no `>=2x`
 equal-diagonal matched pair. This closes the preregistered controlled H1 route.
+It does not erase the observed `1.664725x` equal-diagonal separation or justify
+the stronger statement that mode information is absent.
 
 The nominal H2 signal is not admissible because the scene is exactly on sorting
 boundaries and noise-free calibration fails by orders of magnitude. It is a
 useful local-branch diagnostic, not recovery evidence.
 
+The strongest retained methodological finding is consequently more basic than
+the diagonal/full comparison: near hard depth-order boundaries, even a richer
+full single-branch Fisher matrix is not reliable evidence for a finite scene
+perturbation. The local derivative and the finite secant can belong to different
+sorting strata and are almost orthogonal here.
+
+A future project could independently study ordering-marginalized observability
+across nearby sorting strata, or the finite-radius distinguishability
+
+\[
+D_a(\psi)=\frac{\|R(\theta+a\psi)-R(\theta)\|^2}{a^2}.
+\]
+
+That is recorded only as an unstarted research seed. It would require a new
+literature audit, problem definition, workspace, and preregistration; it is not
+an E3 rescue or an authorized continuation of this run.
+
 The project therefore ends as a **terminal controlled No-Go**. This does not
 prove that coherent-mode observability is impossible for every smooth renderer
 or order-stable natural scene. It does prove that this frozen gsplat panel does
-not provide the required robust representation or application evidence, and
-the protocol forbids further rescue experiments.
+not provide the preregistered large-effect representation or robust application
+evidence, and the protocol forbids further rescue experiments.

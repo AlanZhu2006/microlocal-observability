@@ -65,4 +65,6 @@
 5. mode-aware NBV 的目标几何误差降低至少 10%，且显著优于 parallax。
 
 终局 v2 未满足 E3 matched-pair、order-margin 和 calibration 条件，因此这里的停止
-规则已经触发。
+规则已经触发。v2 的近 equal-diagonal pair 仍有 `1.6647x` full separation，支持
+“存在中等 cross-term structure”这一窄结论；它不满足上述 `>=2x` 论文级 gate，
+也不能在 calibration 崩溃时支持 NBV 应用主张。

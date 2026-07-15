@@ -128,7 +128,7 @@ Rademacher VJPs。它从 clean protocol revision `eaba4d4` 一次正式完成，
   difference `0.0217`、view agreement `11/12`，全部通过；
 - same-Jacobian base directional ratio：`1.763803x`，低于 `2x`；
 - matched pair：`0`；最接近的一对 diagonal difference `0.4388%`，full ratio
-  只有 `1.664725x`；
+  为 `1.664725x`；各 mode 的 full/diagonal ratio 为 `1.3430x-2.3075x`；
 - order margin：每个 mode 有 `1.05%-1.08%` overlap pairs 为 exact zero margin，
   valid modes `0/12`；
 - calibration：median absolute relative bias `262.1597`，p90 `594.7066`，median
@@ -139,6 +139,10 @@ Rademacher VJPs。它从 clean protocol revision `eaba4d4` 一次正式完成，
 ## 7. 决策规则
 
 v2 的 estimator gate 通过，排除了 probe 数量不足或随机 ranking 作为 H1 失败解释。
-但 order/calibration prerequisites 失败，所以 nominal H2 pass 不可解释；同时正确的
-same-Jacobian H1 仍为 `<2x`、0 matched pairs。按冻结 terminal rule：保留全部负
-结果并收题，不通过改阈值、打破 ties、换 observation 或换 scene 制造第三次机会。
+`0.4388%` equal-diagonal difference 对应 `66.47%` full-energy separation，说明
+same-Jacobian cross terms 具有中等、可信的结构；但它没有达到预注册 `>=2x` 大效应，
+仍是正式 H1 Fail。order/calibration prerequisites 同时失败，所以 nominal H2 pass
+不可解释。更底层的结论是：hard sorting boundary 附近，即使 full local Fisher 比
+diagonal 更丰富，single-branch Fisher 也不能作为可靠的 finite-scene evidence。
+按冻结 terminal rule：保留全部负结果并收题，不通过改阈值、打破 ties、换
+observation 或换 scene 制造第三次机会。

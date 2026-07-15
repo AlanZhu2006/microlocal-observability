@@ -14,7 +14,11 @@ workspace：`/home/chatsign/data/data-002/microlocal_observability_workspace`
 1. v1 的方法学错误已经真正修复。v2 的 full、diagonal 和 trace 全部来自同一批
    `g_k=J^Tz_k`，不使用 finite difference；estimator convergence 明确通过。
 2. 在这个正确的同一 Jacobian 比较下，12 个 modes 的 full energy 最大/最小只有
-   `1.7638x`，matched pairs 仍为 `0`。因此预注册的 representation gap 没有出现。
+   `1.7638x`，`>=2x` matched pairs 仍为 `0`。因此没有达到预注册的大效应
+   representation-gap gate；这不等于 mode information 完全不存在。
+3. 最接近 matched pair 的两个 modes 的 diagonal Fisher 只差 `0.4388%`，full
+   energy 却相差 `66.47%`；各 mode 的 full/diagonal ratio 为 `1.343x-2.308x`。
+   这是可信的中等 cross-Gaussian structure，但不足以改写正式 H1 Fail。
 
 v2 还出现了 nominal `+22.81%` mode-aware NBV gain 和 3 个不同选择视角，但这个
 数值不能作为恢复增益：原 panel 在大量 projected-overlap pair 上具有精确零深度
@@ -23,9 +27,10 @@ margin，noise-free calibration 即使降到 amplitude `1e-6` 仍彻底失效。
 所以最准确的终局表述是：
 
 > 同一 Jacobian 的局部 VJP estimator 稳定、能产生一些 mode-specific view
-> ranking，但冻结的 gsplat panel 既没有达到预注册的 equal-diagonal/full-gap，
+> ranking，也保留了中等 cross-Gaussian gap；但冻结的 gsplat panel 没有达到
+> 预注册的 `>=2x` equal-diagonal/full-gap，
 > 也没有一个能连接到有限渲染 residual 的稳健排序分支。它不构成可主张的
-> observability representation 或 NBV 证据。
+> 大效应 observability representation 或 NBV 应用证据。
 
 ## 1. 为什么 v2 是必要的
 
@@ -102,6 +107,12 @@ selection overfit。
 全局最大的 full ratio 就是 `1.763803x`，但对应 diagonal difference 为
 `16.13%`。因此 matched-pair count 为零不是实现误差。
 
+这里必须区分正式 gate 与观察事实。最接近的一对虽然没有达到 `2x`，仍在几乎
+相同的 diagonal score 下给出 `66.47%` full-energy separation。加上所有 mode 的
+`full/diagonal=1.343x-2.308x`，可以确认 cross terms 不是零，也不是随机 probe
+造成的假象。正确结论是“存在中等、可信的 representation gap，但没有达到预注册
+的大效应标准”，而不是“representation gap 不存在”。
+
 ## 5. Order margin 为什么仍失败
 
 11 个 cameras 上共有 `161,870` 个 projected-support overlap pair instances。
@@ -155,12 +166,16 @@ calibration bias 主导。按预注册规则必须如实记录这个 gate 为 Pa
 
 - E0-E2 的受控 diagonal blind-spot 反例；
 - 同一批 VJP sketches 可以无 full Hessian 地计算 full/diagonal mode scores；
+- 几乎 equal-diagonal 的 mode pair 仍有 `66.47%` full-energy separation，说明
+  local branch 中存在中等、可信的 cross-Gaussian representation gap；
 - 在局部 autograd branch 上，full score 的 view ranking 出现了 3-way diversity；
 - v1 的 measurement mismatch 与 colored depth-order mechanism 已被完整解释。
+- hard-sorted renderer 的排序边界附近，即使 full local Fisher 比 diagonal 更丰富，
+  single-branch Fisher 本身也不是可靠的 finite-scene evidence。
 
 ### 不能主张
 
-- 不能主张 frozen gsplat panel 存在预注册 matched representation gap；
+- 不能主张 frozen gsplat panel 达到预注册的 `>=2x` matched representation gap；
 - 不能主张 `+22.81%` 是有效 finite-amplitude NBV/recovery 增益；
 - 不能主张 order-unstable local branch 是 robust observability certificate；
 - 不能外推自然场景、真实 checkpoint、active mapping 或 hallucination detection。
@@ -170,9 +185,22 @@ calibration bias 主导。按预注册规则必须如实记录这个 gate 为 Pa
 **E3 v1 = Fail；E3 v2 = Fail；controlled project = terminal No-Go。**
 
 这不是对所有 smooth renderer 上 coherent-mode observability 的数学反证。它是对
-当前预注册路线的完整终止证据：正确 estimator 下没有达到 H1 gap，有限 residual
-又不满足 H2 的 measurement prerequisites。继续换 scene、打破 ties 或换 observation
-会构成第三个新实验，而不是完成本任务；终局协议明确禁止这样救结果。
+当前预注册路线的完整终止证据：正确 estimator 下存在中等 cross-term structure，
+但没有达到 H1 的预注册大效应 gate；有限 residual 又不满足 H2 的 measurement
+prerequisites。继续换 scene、打破 ties 或换 observation 会构成第三个新实验，而
+不是完成本任务；终局协议明确禁止这样救结果。
+
+### 独立后续种子（未启动）
+
+真正值得另立项目研究的对象不是继续修补当前 panel，而是跨附近排序 strata 的
+`ordering-marginalized observability`，或有限半径 distinguishability：
+
+\[
+D_a(\psi)=\frac{\|R(\theta+a\psi)-R(\theta)\|^2}{a^2}.
+\]
+
+这只作为终局审计发现归档。本仓库不据此进入 E4，也没有启动文献审计或新实验；
+任何继续都必须使用独立 workspace、独立问题定义和新的预注册协议。
 
 ## 9. 验证
 

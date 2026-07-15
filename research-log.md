@@ -158,3 +158,18 @@ as a terminal No-Go. Do not rerun, tune, enter E4, or train.
   `f1896fc7c41999f42cdd2a5c33aa6ad9fa80c6bc`.
 - No pull request was opened automatically; the remote branch is the completed,
   auditable handoff.
+
+## 2026-07-15 — terminal interpretation calibration
+
+- Accepted the formal E3 v2 Fail without weakening or moving any frozen gate.
+- Narrowed the H1 wording: zero `>=2x` matched pairs means the preregistered
+  large-effect claim failed, not that cross-Gaussian mode information is absent.
+- Preserved the converged moderate signal: the nearest pair differs by only
+  `0.4388%` in diagonal Fisher but by `66.47%` in full energy, while per-mode
+  full/diagonal ratios span `1.3430x-2.3075x`.
+- Recorded the deeper terminal finding that, near exact hard-sorting boundaries,
+  even the richer full single-branch Fisher is not calibrated finite-scene
+  evidence.
+- Kept ordering-marginalized or finite-radius observability strictly as an
+  unstarted independent research seed. No E4, training, literature expansion,
+  scene rescue, or additional experiment was opened in this archive.

@@ -81,4 +81,4 @@ phase-space observability AND differentiable rendering
 
 ## 6. 当前结论
 
-创新性不是“新数学公式”，而是把已有的 normal operator 从点坐标系重新表示到有限尺度的相干 mode 坐标系。终局 VJP-only E3 v2 已经完成：same-Jacobian estimator 收敛，但没有 `>=2x` matched pair，且 exact sorting ties 使 finite-residual calibration 失效。因而这个对象仍是有意义的问题定义，却没有形成可发表的 3DGS/NBV 实证主张；项目按预注册规则收题。
+创新性不是“新数学公式”，而是把已有的 normal operator 从点坐标系重新表示到有限尺度的相干 mode 坐标系。终局 VJP-only E3 v2 已经完成：same-Jacobian estimator 收敛，观察到中等 cross-term structure，但没有 `>=2x` matched pair，且 exact sorting ties 使 finite-residual calibration 失效。因而这个对象仍是有意义的问题定义，却没有形成可发表的 3DGS/NBV 实证主张；项目按预注册规则收题。

@@ -60,7 +60,19 @@ claim_boundary: >-
   E0-E2 are controlled falsification evidence only. E3 is controlled synthetic
   3DGS mechanism evidence only. E3 v1 formally failed its measurement contract
   because full and diagonal scores did not use the same Jacobian. E3 v2 corrected
-  that mismatch but found a converged 1.7638x directional ratio, zero matched
-  pairs, exact overlap-order ties, and catastrophic finite-residual calibration.
-  Its nominal NBV gain is not admissible evidence. No natural-scene, large-scale
-  active-mapping, E4, or training claim is authorized.
+  that mismatch and found credible moderate cross-term structure: its
+  closest-to-passing H1 pair has a 1.6647x full-energy ratio, while individual
+  full/diagonal ratios span 1.3430x-2.3075x. It did not reach the preregistered
+  2x large-effect gate, and exact overlap-order ties cause catastrophic
+  finite-residual calibration. Its nominal NBV gain is not admissible evidence.
+  No natural-scene, large-scale active-mapping, E4, or training claim is
+  authorized.
+retained_methodological_finding: >-
+  Near hard depth-order boundaries, even a full local Fisher matrix that is
+  richer than its diagonal is not reliable finite-scene evidence because the
+  single autograd branch need not describe residuals crossing nearby sorting
+  strata.
+future_seed_not_started: >-
+  Ordering-marginalized or finite-radius observability would require a separate
+  literature audit, workspace, problem definition, and preregistration. It is
+  not an E3 rescue and is not active in this archived project.

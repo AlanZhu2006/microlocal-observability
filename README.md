@@ -44,7 +44,7 @@ H_{\mathcal C}=J_{\mathcal C}^{\top}\Sigma_n^{-1}J_{\mathcal C}.
 | E1 | 非线性 alpha compositing | Jacobian 检查误差 `1.09e-7`；recoverability `0.826` vs `2.1e-6` | Pass |
 | E2 | Bayes' Rays 式坐标形变 | 导数误差 `7.18e-8`；mode-aware target gain `0.117` vs scalar `0.00118` | Pass |
 | E3 v1 | 官方 `gsplat` CUDA rasterizer | 2/6 gates；方向比 `1.277x`；0 matched pairs；NBV `-0.594%` | Fail |
-| E3 v2 | 同一 `gsplat` scene、共享 VJP sketches | estimator 收敛；方向比 `1.764x`；0 pairs；calibration Fail | Fail |
+| E3 v2 | 同一 `gsplat` scene、共享 VJP sketches | estimator 收敛；H1-closest pair `1.665x`；0 个 `>=2x` pairs；calibration Fail | Fail |
 
 E0-E2 结果文件在 `experiments/results/baseline/`。它们只证明受控反例存在，不证明真实 3DGS 场景有效。
 E3 v1 原始结果位于 `experiments/results/e3_gsplat/`；诊断表明近共面、不同颜色
@@ -112,6 +112,9 @@ v2 不提供 reference evidence path；只有官方 `gsplat==1.5.3` CUDA backend
 冻结结果计入 E3 v2。正式结果为 5/9 gates：estimator convergence、coverage、
 selector diversity 和 nominal NBV 通过，但 order margin、noise-free calibration、
 directional ratio 与 matched pair 失败。NBV 数值因 calibration invalid 不可主张。
+最接近通过 H1 的 pair 在 diagonal 只差 `0.4388%` 时具有 `1.6647x` full ratio；
+各 mode 的 full/diagonal ratio 为 `1.343x-2.308x`。因此 v2 保留了可信的
+中等 cross-term structure，但没有达到预注册的 `>=2x` 大效应或建立应用价值。
 
 ## 仓库结构
 
@@ -140,6 +143,6 @@ directional ratio 与 matched pair 失败。NBV 数值因 calibration invalid �
 > We replace pointwise or per-primitive uncertainty with a finite-scale phase-space symbol of the rendering normal operator, preserving coherent cross-primitive null modes without forming the full Hessian.
 
 它不是“新 Fisher information”，也不是“第一次研究 NeRF null space”。这句话
-终局 E3 v2 没有给出预注册的 same-Jacobian matched representation gap，有限 residual
-也不满足 calibration 前提。这句话仍可作为一般数学动机，但不能作为本项目已经
-验证的 3DGS/NBV 结论。
+终局 E3 v2 没有达到预注册的 same-Jacobian `>=2x` matched representation gap；
+虽然观察到中等 cross-term structure，有限 residual 却不满足 calibration 前提。
+这句话仍可作为一般数学动机，但不能作为本项目已经验证的 3DGS/NBV 结论。

@@ -339,11 +339,15 @@ f=f_{\mathrm{visible}}+f_{\mathrm{prior}}.
 
 独立审计随后确认 v1 的 full secant 与 diagonal VJP 不属于同一 Jacobian，因此
 只允许一次预注册 VJP-only v2。该终局实验现已完成：estimator convergence 通过，
-但 directional ratio 只有 `1.7638x`、matched pairs 仍为 0；同时 12/12 modes
-因 exact overlap-order ties 失败，noise-free calibration median absolute relative
-bias 为 `262.16`、median cosine 为 `0.0250`。nominal `+22.81%` NBV gate 因
-calibration invalid 不构成恢复证据。
+但 directional ratio 只有 `1.7638x`、`>=2x` matched pairs 仍为 0。最接近的
+equal-diagonal pair 在 diagonal 只差 `0.4388%` 时具有 `1.6647x` full ratio，
+所以中等 cross-term structure 可信存在，但没有达到预注册的大效应标准。同时
+12/12 modes 因 exact overlap-order ties 失败，noise-free calibration median
+absolute relative bias 为 `262.16`、median cosine 为 `0.0250`。nominal
+`+22.81%` NBV gate 因 calibration invalid 不构成恢复证据。
 
 最终决策：**E3 v1 Fail；E3 v2 Fail；No-Go for E4, large-model training, or
 paper-level 3DGS claims.** 数学问题定义和 E0-E2 受控反例保留，但真实 3DGS 主张
-未验证，且终局协议禁止第三次 rescue experiment。
+未验证，且终局协议禁止第三次 rescue experiment。更底层的归档结论是：hard
+sorting boundary 附近，即使 full single-branch Fisher 比 diagonal 更丰富，也不
+能自动成为可靠的 finite-scene evidence。
