@@ -1,0 +1,57 @@
+{
+  "seed": 20260715,
+  "image": {
+    "width": 128,
+    "height": 128,
+    "fov_deg": 48.0,
+    "alpha_weight": 0.25
+  },
+  "scene": {
+    "rows": 20,
+    "columns": 20,
+    "extent": 1.6,
+    "scale_fraction": 0.72,
+    "opacity": 0.78
+  },
+  "cameras": {
+    "radius": 3.0,
+    "base_views": [
+      {"label": "base_left", "azimuth_deg": -8.0, "elevation_deg": 0.0},
+      {"label": "base_center", "azimuth_deg": 0.0, "elevation_deg": 0.0},
+      {"label": "base_right", "azimuth_deg": 8.0, "elevation_deg": 0.0}
+    ],
+    "candidate_views": [
+      {"label": "az_m50", "azimuth_deg": -50.0, "elevation_deg": 0.0},
+      {"label": "az_m30", "azimuth_deg": -30.0, "elevation_deg": 0.0},
+      {"label": "az_p30", "azimuth_deg": 30.0, "elevation_deg": 0.0},
+      {"label": "az_p50", "azimuth_deg": 50.0, "elevation_deg": 0.0},
+      {"label": "el_m40", "azimuth_deg": 0.0, "elevation_deg": -40.0},
+      {"label": "el_p40", "azimuth_deg": 0.0, "elevation_deg": 40.0},
+      {"label": "diag_m", "azimuth_deg": -35.0, "elevation_deg": 28.0},
+      {"label": "diag_p", "azimuth_deg": 35.0, "elevation_deg": -28.0}
+    ]
+  },
+  "modes": {
+    "orientations_deg": [0.0, 30.0, 60.0, 90.0, 120.0, 150.0],
+    "carrier_cycles": [3.0, 5.0],
+    "window_sigmas": [0.22]
+  },
+  "fisher": {
+    "derivative_epsilon": 0.001,
+    "hutchinson_samples": 8
+  },
+  "recovery": {
+    "true_amplitude": 0.006,
+    "noise_std": 0.002,
+    "trials": 128
+  },
+  "gates": {
+    "fd_energy_relative_error_max": 0.1,
+    "directional_ratio_min": 2.0,
+    "matched_diagonal_relative_max": 0.05,
+    "matched_full_ratio_min": 2.0,
+    "matched_pair_count_min": 1,
+    "candidate_coverage_cv_max": 0.15,
+    "mode_aware_rmse_improvement_min": 0.1
+  }
+}
